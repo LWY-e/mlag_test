@@ -4,7 +4,7 @@ const pool = require('./db');
 const path = require('path'); // path 모듈 추가
 
 const app = express();
-const PORT = process.env.PORT || 8007;
+const PORT = process.env.PORT || 8001;
 
 const noticeRoutes = require('./routes/notice');
 const contactRouter = require('./routes/contact');
