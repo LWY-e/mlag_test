@@ -1,0 +1,46 @@
+.image-slider-container {
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+  padding: 3rem 0;
+  position: relative;
+  /* Add relative positioning */
+}
+
+.slider-image {
+  width: 100%;
+  height: 500px;
+  object-fit: contain;
+}
+
+.home2 .slick-arrow {
+  width: 30px;
+  height: 30px;
+  background-color: white;
+  border-radius: 10px;
+}
+
+.home2 .slick-next {
+  right: 20px;
+  top: 30px;
+  z-index: 1;
+}
+
+.home2 .slick-next::before {
+  content: '▶';
+  color: black;
+  font-size: 10px;
+}
+
+.home2 .slick-prev {
+  left: auto;
+  right: 60px;
+  top: 30px;
+  z-index: 1;
+}
+
+.home2 .slick-prev::before {
+  content: '◀';
+  color: black;
+  font-size: 10px;
+}

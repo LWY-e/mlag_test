@@ -1,0 +1,21 @@
+.self {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.self .list-item {
+    display: flex;
+    flex-direction: column;
+    padding: 5px 0;
+    border: none;
+}
+
+.self .list-item > * {
+    width: 90%;
+}
+
+.self .list-title {
+    padding: 10px 0;
+    font-size: 16px;
+    font-weight: 500;
+}

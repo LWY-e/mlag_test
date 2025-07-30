@@ -1,0 +1,6 @@
+# Dependencies
+/malg/node_modules
+/server/node_modules
+
+# Font files
+/malg/dist/assets/NotoSansKR-*.ttf

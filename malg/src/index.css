@@ -1,0 +1,541 @@
+@font-face {
+  font-family: 'Crimson Text';
+  src: url('./assets/font/CrimsonText-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Crimson Text';
+  src: url('./assets/font/CrimsonText-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Crimson Text';
+  src: url('./assets/font/CrimsonText-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Crimson Text';
+  src: url('./assets/font/CrimsonText-SemiBoldItalic.ttf') format('truetype');
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Crimson Text';
+  src: url('./assets/font/CrimsonText-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Crimson Text';
+  src: url('./assets/font/CrimsonText-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Noto Sans KR';
+  src: url('./assets/font/NotoSansKR-Thin.ttf') format('truetype');
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Noto Sans KR';
+  src: url('./assets/font/NotoSansKR-ExtraLight.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Noto Sans KR';
+  src: url('./assets/font/NotoSansKR-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Noto Sans KR';
+  src: url('./assets/font/NotoSansKR-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Noto Sans KR';
+  src: url('./assets/font/NotoSansKR-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Noto Sans KR';
+  src: url('./assets/font/NotoSansKR-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Noto Sans KR';
+  src: url('./assets/font/NotoSansKR-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Noto Sans KR';
+  src: url('./assets/font/NotoSansKR-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Noto Sans KR';
+  src: url('./assets/font/NotoSansKR-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+}
+
+/* 기본 리셋 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 기본 폰트 설정 */
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  /* Set Noto Sans KR as primary font */
+  font-weight: 300;
+  color: #333;
+  line-height: 1.6;
+  background-color: #f8f9fa;
+}
+
+/* a 태그 기본 스타일 */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 이미지 크기 조정 */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 버튼 기본 스타일 */
+button {
+  cursor: pointer;
+  background: #e9ecef;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: none;
+  font: inherit;
+  transition: all 0.3s ease;
+  color: black;
+}
+
+button:hover {
+  background: #dee2e6;
+  transform: translateY(-1px);
+}
+
+/* 리스트 기본 스타일 제거 */
+ul,
+ol {
+  list-style: none;
+}
+
+/* 헤딩 기본 스타일 */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #212529;
+}
+
+/* Responsive Typography */
+h1 {
+  font-weight: 500;
+  font-size: 28px;
+  color: #272727;
+}
+
+h2 {
+  font-weight: 300;
+  font-size: 24px;
+  color: #272727;
+}
+
+h3 {
+  font-weight: 300;
+  font-size: 16px;
+  color: #585856;
+}
+
+h4 {
+  font-weight: 300;
+  font-size: 15px;
+  color: #272727;
+}
+
+h5 {
+  font-size: clamp(0.5rem, 1.0vw, 1.0rem);
+}
+
+p,
+strong {
+  font-size: clamp(1rem, 2.5vw, 1.1rem);
+}
+
+
+section {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0 0 0;
+  margin-top: 70px;
+  background-color: white;
+}
+
+.container {
+  width: 55%;
+  max-width: 1400px;
+  background-color: white;
+  /* border-radius: 12px; */
+  /* box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); */
+  padding: 2rem;
+}
+
+.list-item {
+  border-bottom: 1px solid #e9ecef;
+  padding: 1.6rem 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+}
+
+.list-item:hover {
+  background-color: #f8f9fa;
+  transform: translateY(5px);
+}
+
+.list-title {
+  font-size: 20px;
+  font-weight: 300;
+  color: #312F2D;
+  margin: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.notice .list-title {
+  font-size: 16px;
+}
+
+
+.list-sub {
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  opacity: 0;
+  padding: 0;
+  margin: 0;
+  color: #495057;
+  line-height: 1.6;
+}
+
+.content_box {
+  padding: 2rem;
+  min-height: 700px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* 관리자 페이지 공통 스타일 */
+.admin-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  margin-top: 70px;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.admin-title {
+  font-size: 1.8rem;
+  color: #212529;
+  margin: 0;
+}
+
+.admin-button {
+  padding: 0.8rem 1.5rem;
+  background-color: #228be6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.admin-button:hover {
+  background-color: #1c7ed6;
+  transform: translateY(-1px);
+}
+
+.admin-button.delete {
+  background-color: #fa5252;
+}
+
+.admin-button.delete:hover {
+  background-color: #e03131;
+}
+
+/* 상세 페이지 스타일 */
+.detail-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.detail-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #212529;
+  margin-bottom: 0.5rem;
+}
+
+.detail-date {
+  color: #868e96;
+  font-size: 0.9rem;
+}
+
+.detail-category {
+  color: #228be6;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.detail-content {
+  line-height: 1.8;
+  color: #495057;
+}
+
+.detail-content p {
+  margin-bottom: 1rem;
+}
+
+/* 관리자 로그인 스타일 */
+.admin-login-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fa;
+}
+
+.admin-login-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 2rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.admin-login-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #212529;
+  font-size: 1.8rem;
+}
+
+.admin-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.admin-login-input {
+  padding: 0.8rem;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.admin-login-input:focus {
+  outline: none;
+  border-color: #228be6;
+  box-shadow: 0 0 0 2px rgba(34, 139, 230, 0.2);
+}
+
+.admin-login-button {
+  padding: 0.8rem;
+  background-color: #228be6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.admin-login-button:hover {
+  background-color: #1c7ed6;
+  transform: translateY(-1px);
+}
+
+.admin-login-button:disabled {
+  background-color: #adb5bd;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 스켈레톤 로더 스타일 */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-loader {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+/* 네비게이션 스타일 */
+
+
+
+/* 드롭다운 메뉴 스타일 */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding: 1.5rem;
+  min-width: 300px;
+  z-index: 1001;
+  animation: fadeInDown 0.3s ease;
+}
+
+.product-dropdown {
+  min-width: 250px;
+}
+
+.support-dropdown {
+  display: flex;
+  gap: 2rem;
+  min-width: 400px;
+}
+
+.dropdown-item {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: all 0.3s ease;
+}
+
+.dropdown-item:hover {
+  transform: translateX(5px);
+}
+
+.product-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+.product-item:hover {
+  background-color: #f8f9fa;
+}
+
+.product-item img {
+  width: 60px;
+  height: auto;
+  border-radius: 4px;
+}
+
+.product-item h4 {
+  margin: 0;
+  color: #212529;
+  font-size: 1.1rem;
+}
+
+.dropdown-section {
+  flex: 1;
+}
+
+.dropdown-section h4 {
+  color: #495057;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.dropdown-link {
+  display: block;
+  text-decoration: none;
+  color: #6c757d;
+  padding: 0.5rem 0;
+  transition: all 0.3s ease;
+  border-radius: 4px;
+}
+
+.dropdown-link:hover {
+  color: #228be6;
+  padding-left: 0.5rem;
+}
+
+.dropdown-link h5 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

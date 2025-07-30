@@ -1,0 +1,146 @@
+.faq-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.faq-tab {
+  padding: 0.8rem 1.5rem;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  background: white;
+  color: #495057;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.faq-tab:hover {
+  background: #f8f9fa;
+  transform: translateY(-1px);
+}
+
+.faq-tab.active {
+  background: #312F2D;
+  color: white;
+  border-color: #312F2D;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.faq-item-wrapper {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: white;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.faq-item-wrapper.deleting {
+  opacity: 0;
+  transform: translateX(-100%);
+  margin-bottom: 0;
+  max-height: 0;
+  overflow: hidden;
+}
+
+.faq-content {
+  flex: 1;
+}
+
+.faq-buttons {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.faq-item {
+  width: 100%;
+  border-bottom: 1px solid #e9ecef;
+  padding: 1.6rem 0;
+  transition: all 0.3s ease;
+  transform-origin: left center;
+}
+
+.faq-item.deleting {
+  opacity: 0;
+  transform: translateX(-100%) scale(0.95);
+  margin-bottom: 0;
+  max-height: 0;
+  overflow: hidden;
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: 0.5rem 0;
+}
+
+.faq-question h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #212529;
+}
+
+.toggle-icon {
+  font-size: 1.5rem;
+  color: #868e96;
+  transition: transform 0.3s ease;
+}
+
+.faq-answer {
+  padding: 1rem 0;
+  color: #495057;
+  line-height: 1.6;
+}
+
+.faq-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* 수정 모드 스타일 */
+.faq-item.editing .faq-question {
+  cursor: default;
+}
+
+.faq-item.editing .toggle-icon {
+  display: none;
+}
+
+/* 일반 FAQ 스타일 */
+
+
+.faq-item[data-open="true"] .list-sub {
+  max-height: 500px;
+  opacity: 1;
+  padding: 1rem 0;
+}
+
+.faq-item:hover .list-title {
+  color: #228be6;
+}
+
+/* 버튼 비활성화 스타일 */
+.admin-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.admin-button:disabled:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
