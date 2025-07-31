@@ -347,6 +347,10 @@ section {
   margin-bottom: 1rem;
 }
 
+.detail-content iframe {
+  height: 600px;
+}
+
 /* 관리자 로그인 스타일 */
 .admin-login-section {
   min-height: 100vh;
@@ -471,25 +475,33 @@ section {
 }
 
 @media (max-width: 1600px) {
-    .container {
-      width: 70%;
-    }
+  .container {
+    width: 70%;
+  }
 }
 
 @media (max-width: 1200px) {
-    .container {
-      width: 80%;
-    }
+  .container {
+    width: 80%;
+  }
 }
 
 @media (max-width: 768px) {
-    .container {
-      width: 90%;
-    }
+  .container {
+    width: 90%;
+  }
+
+  .detail-content iframe {
+    height: 400px;
+  }
 }
 
 @media (max-width: 480px) {
-    .container {
-      width: 95%;
-    }
+  .container {
+    width: 95%;
+  }
+
+  .detail-content iframe {
+    height: 300px;
+  }
 }

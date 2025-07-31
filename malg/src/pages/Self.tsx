@@ -45,8 +45,8 @@ const Self = () => {
 
     return (
         <section>
+            <Sidebar />
             <div className='container ' style={{ display: 'flex' }}>
-                <Sidebar />
                 <div style={{ flexGrow: 1, paddingLeft: '20px' }}>
                     <h1 style={{ padding: '3rem 1rem' }}>스스로 관리팁</h1>
 
