@@ -38,20 +38,18 @@
 }
 
 .home1_img {
-    width: 100%;
-    height: auto;
-    border-radius: 30px 30px 0 0;
-    z-index: 100;
+    width: 80%;
+    height: 60vh;
     margin-top: 4rem;
+    position: absolute;
+    object-fit: cover;
+    top: 40vh;
 }
 
-.home1_img2 {
-    background-color: #485C11;
-    width: 1600px;
-    height: 350px;
-    border-radius: 30px;
-    position: absolute;
-    top: 540px;
+.home2_img {
+    background-color: transparent;
+    width: 80%;
+    height: 60vh;
 }
 
 .home2 h1 {
@@ -202,6 +200,21 @@
 
     .home3 iframe {
         height: 400px;
+    }
+
+    .home1_img {
+        width: 80%;
+        height: 40vh;
+        margin-top: 4rem;
+        position: absolute;
+        object-fit: cover;
+        top: 20vh;
+    }
+
+    .home2_img {
+        background-color: transparent;
+        width: 80%;
+        height: 40vh;
     }
 
 }

@@ -68,16 +68,6 @@
     font-weight: 500;
   }
 
-  .detail-content {
-    line-height: 1.8;
-    color: #495057;
-  }
-
-  .detail-content p {
-    margin-bottom: 1rem;
-  }
-
-  /* 관리자 로그인 스타일 */
   .admin-login-section {
     min-height: 100vh;
     display: flex;
