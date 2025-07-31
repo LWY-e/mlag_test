@@ -5,26 +5,47 @@ import white3 from '@assets/product/white3.png';
 import black1 from '@assets/product/black1.png';
 import black2 from '@assets/product/black2.png';
 import black3 from '@assets/product/black3.png';
+import home1 from '@assets/image/product_img10.png';
+
+import { useInView } from 'react-intersection-observer';
+import useImagePreloader from '../hooks/useImagePreloader';
 
 import '@css/home.css'
 
 const Home = () => {
     const sliderImages = [white1, white2, white3, black1, black2, black3];
+    useImagePreloader([home1]);
+
+    const { ref: ref1, inView: inView1 } = useInView({ triggerOnce: true, threshold: 0.1 });
+    const { ref: ref2, inView: inView2 } = useInView({ triggerOnce: true, threshold: 0.1 });
+    const { ref: ref3, inView: inView3 } = useInView({ triggerOnce: true, threshold: 0.1 });
+    const { ref: ref4, inView: inView4 } = useInView({ triggerOnce: true, threshold: 0.1 });
+
+    const getYouTubeEmbedUrl = (url: string) => {
+        const regExp = /^(?:https?:\/\/(?:www\.)?youtube\.com\/(?:embed\/|watch\?v=|v\/)|https?:\/\/youtu\.be\/)([\w-]{11})(?:\S+)?$/;
+        const match = url.match(regExp);
+        return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+    };
+
+    const youtubeEmbedUrl = getYouTubeEmbedUrl('https://www.youtube.com/watch?v=38xYeot-ciM&list=RD38xYeot-ciM&start_radio=1');
+
 
     return <>
         <section>
             <div className='container'>
-                <div className='home1 home'>
+                <div ref={ref1} className={`home1 home ${inView1 ? 'fade-in-up' : ''}`}>
                     <h1>Bring comfort to both fish and people</h1>
                     <h2>사람과 물고기 모두가 편안한 세상을 꿈꾸다</h2>
-                    <div className='home1_img1'></div>
-                    <div className='home1_img2'></div>
+                    <img src={home1} alt="Product" className='home1_img'/>
+                    {/* <div className='home1_img2'></div> */}
                 </div>
-                <div className='home2 home'>
+                <div ref={ref2} className={`home2 home ${inView2 ? 'fade-in-up' : ''}`}>
                     <div>
                         <div>
-                            <h1>Riparium Filter</h1>
-                            <h4>새로운 시선의 여과기, 내 방 속에 자연을 만들다.</h4>
+                            <div style={{ borderTop: '1px solid #d6dce2' }}>
+                                <h1>Riparium Filter</h1>
+                                <h4>새로운 시선의 여과기, 내 방 속에 자연을 만들다.</h4>
+                            </div>
                             <ul className='home2_ul'>
                                 <li>
                                     <strong>01</strong>
@@ -43,20 +64,31 @@ const Home = () => {
                                     <p>화이트 컬러와 블랙 컬러 두 가지 컬러로 깔끔하고 깨끗한 디자인</p>
                                 </li>
                             </ul>
-                            <button><a href='/product'><p>더 알아보기</p></a></button>
+                            <button className='home2_button'><a href='/product'><p>더 알아보기</p></a></button>
                         </div>
                         <div>
                             <ImageSlider images={sliderImages} />
                         </div>
                     </div>
                 </div>
-                <div className='home3 home'>
-
+                <div ref={ref3} className={`home3 home ${inView3 ? 'fade-in-up' : ''}`}>
+                    {youtubeEmbedUrl ? (
+                        <iframe
+                            width="100%"
+                            height="600px"
+                            src={youtubeEmbedUrl}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                            title="YouTube video player"
+                        ></iframe>
+                    ) : (
+                        <div dangerouslySetInnerHTML={{ __html: 'https://www.youtube.com/watch?v=38xYeot-ciM&list=RD38xYeot-ciM&start_radio=1' }} />
+                    )}
                 </div>
-                <div className='home4 home'>
+                <div ref={ref4} className={`home4 home ${inView4 ? 'fade-in-up' : ''}`}>
                     <h1>Connect With Us</h1>
                     <h4>Schedule a quick call to learn how Area can turn your regional data into a powerful advantage.</h4>
-                    <button>Learn More</button>
+                    <button><a href='/product'><p>Learn More</p></a></button>
                 </div>
             </div>
         </section>

@@ -1,20 +1,45 @@
-footer {
+.footer {
     text-align: center;
     padding: 4rem;
 }
 
-footer>div {
+.footer>div {
     display: flex;
     justify-content: center;
     padding : 1rem; 
 }
 
-footer h4 {
+.footer h4 {
     padding : 0 0.5rem;
     color: #495057;
+    font-weight: 500;
 }
 
-footer h5 {
+.footer h5 {
     color: #495057;
     padding: 0.2rem 0;
+    font-weight: 500;
+    font-size: 12px;
+}
+
+@media (max-width : 768px){
+    .footer{
+        padding: 2rem 1rem;
+    }
+
+    .footer h4{
+        padding: 0 0.3rem;
+        font-size: 12px;
+    }
+}
+
+@media (max-width : 480px){
+
+    .footer h4{
+        font-size: 10px;
+    }
+
+    .footer h5{
+        font-size: 10px;
+    }
 }

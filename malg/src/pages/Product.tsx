@@ -1,4 +1,5 @@
 import { useState } from 'react';
+
 import product_sub from '@assets/product/product_sub.png'
 import black1 from '@assets/product/black1.png';
 import black2 from '@assets/product/black2.png';
@@ -64,7 +65,7 @@ const Product = () => {
             <ImageSlider images={[black1, black2, black3]} />
             <h3>WHITE</h3>
             <ImageSlider images={[white1, white2, white3]} />
-            <div className='product_img'>
+            {/* <div className='product_img'>
               <img src={img7} alt="Product" />
               <img src={img2} alt="Product" />
               <img src={img1} alt="Product" />
@@ -75,7 +76,7 @@ const Product = () => {
                 <img src={img6} alt="Product" />
                 <img src={img5} alt="Product" />
               </div>
-            </div>
+            </div> */}
           </div>
         );
       case 'qa':
@@ -88,7 +89,7 @@ const Product = () => {
       case 'componentsInfo':
         return (
           <div className='product_components_container'>
-            <h1 style={{fontSize : '20px', padding : '0 0 1rem 0'}}>제품 구매 전, 구성품을 꼭 확인 해주세요!</h1>
+            <h1>제품 구매 전, 구성품을 꼭 확인 해주세요!</h1>
             <h3>전자 폐기물을 줄이기 위해 여과기에 어댑터가 포함되어 있지 않습니다.</h3>
             <div>
               <img
@@ -102,7 +103,7 @@ const Product = () => {
                 width='300px'
               />
             </div>
-            <h3 style={{padding : '1rem 0 0 0'}}>1. 여과기 2. C타입 케이블 3. 필터 4. 호스 5. 사용설명서</h3>
+            <h3 style={{ padding: '1rem 0 0 0' }}>1. 여과기 | 2. C타입 케이블 | 3. 필터 | 4. 호스 | 5. 사용설명서</h3>
           </div>
         );
       default:

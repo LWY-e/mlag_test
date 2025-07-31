@@ -55,8 +55,7 @@
 }
 
 
-.navbar a,
-.dropdown a {
+.navbar a {
   margin: 0 1rem;
 }
 
@@ -68,45 +67,34 @@
   width: 100px;
 }
 
-/* 드롭다운 영역 스타일 */
-.dropdown {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
-  min-width: 200px; /* Added min-width */
-  background: #fff;
-  overflow: hidden; /* Re-added overflow: hidden */
-  padding: 0 2rem;
-  opacity: 0;
-  max-height: 0; /* Reverted to max-height */
-  visibility: hidden;
-  z-index: 999; /* Added z-index */
-  transition:
-    opacity 0.7s ease,
-    max-height 0.7s ease,
-    visibility 0.7s ease,
-    padding 0.7s ease;
-}
-
-.dropdown.show {
-  opacity: 1;
-  max-height: 500px; /* Reverted to max-height */
-  visibility: visible;
-}
-
-.dropdown_menu {
-  display: flex;
-  justify-content: space-evenly;
-  align-items: center;
-}
-
 .navbar span {
   cursor: pointer;
   width: 4rem;
 }
 
-.navbar h4,
-.dropdown h4 {
+.navbar h4 {
   color: gray;
+}
+
+@media (max-width:768px) {
+  .navbar span {
+    font-size: 14px;
+    width: 3rem;
+  }
+
+  .navbar a {
+    margin: 0 0.7rem;
+  }
+}
+
+
+@media (max-width:480px) {
+  .navbar span {
+    font-size: 11px;
+    width: 2rem;
+  }
+
+  .navbar a {
+    margin: 0 0.5rem;
+  }
 }

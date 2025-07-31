@@ -3,7 +3,7 @@ import '@css/Footer.css'
 
 const Footer = () => {
     return (
-        <footer>
+        <footer className='footer'>
             <div>
                 <h4>Ecopeace © 2025</h4>
                 <h4>개인정보처리방침</h4>

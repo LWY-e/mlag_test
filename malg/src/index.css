@@ -146,8 +146,7 @@ button {
 }
 
 button:hover {
-  background: #dee2e6;
-  transform: translateY(-1px);
+  transform: translateY(-5px);
 }
 
 /* 리스트 기본 스타일 제거 */
@@ -212,7 +211,7 @@ section {
 }
 
 .container {
-  width: 55%;
+  width: 60%;
   max-width: 1400px;
   background-color: white;
   /* border-radius: 12px; */
@@ -538,4 +537,28 @@ section {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+@media (max-width: 1600px) {
+    .container {
+      width: 70%;
+    }
+}
+
+@media (max-width: 1200px) {
+    .container {
+      width: 80%;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+      width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+      width: 95%;
+    }
 }
