@@ -5,7 +5,7 @@ import white3 from '@assets/product/white3.png';
 import black1 from '@assets/product/black1.png';
 import black2 from '@assets/product/black2.png';
 import black3 from '@assets/product/black3.png';
-import home1 from '@assets/image/product_img10.png';
+import home1 from '@assets/image/main1.png';
 
 import { useInView } from 'react-intersection-observer';
 import useImagePreloader from '../hooks/useImagePreloader';
@@ -36,6 +36,7 @@ const Home = () => {
                 <div ref={ref1} className={`home1 home ${inView1 ? 'fade-in-up' : ''}`}>
                     <h1>Bring comfort to both fish and people</h1>
                     <h2>사람과 물고기 모두가 편안한 세상을 꿈꾸다</h2>
+                    {/* pretendard / Regular / 36pt/ 자간 -5% */}
                     <img src={home1} alt="Product" className='home1_img'/>
                     {/* <div className='home1_img2'></div> */}
                 </div>

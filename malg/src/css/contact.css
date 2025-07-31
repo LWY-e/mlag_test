@@ -86,4 +86,14 @@ textarea {
     input::placeholder {
         font-size: 12px;
     }
+
+    .contact h2 {
+        font-size: 20px;
+    }
+
+    .contact_row {
+        flex-direction: column;
+        padding: 1rem 0;
+    }
+
 }

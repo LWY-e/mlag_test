@@ -216,7 +216,7 @@ section {
   background-color: white;
   /* border-radius: 12px; */
   /* box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); */
-  padding: 2rem;
+  padding: 0.5rem;
 }
 
 .list-item {
@@ -432,44 +432,6 @@ section {
   border-radius: 4px;
 }
 
-/* 네비게이션 스타일 */
-
-
-
-/* 드롭다운 메뉴 스타일 */
-.dropdown-menu {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-  padding: 1.5rem;
-  min-width: 300px;
-  z-index: 1001;
-  animation: fadeInDown 0.3s ease;
-}
-
-.product-dropdown {
-  min-width: 250px;
-}
-
-.support-dropdown {
-  display: flex;
-  gap: 2rem;
-  min-width: 400px;
-}
-
-.dropdown-item {
-  text-decoration: none;
-  color: inherit;
-  display: block;
-  transition: all 0.3s ease;
-}
-
-.dropdown-item:hover {
-  transform: translateX(5px);
-}
 
 .product-item {
   display: flex;
@@ -494,37 +456,6 @@ section {
   margin: 0;
   color: #212529;
   font-size: 1.1rem;
-}
-
-.dropdown-section {
-  flex: 1;
-}
-
-.dropdown-section h4 {
-  color: #495057;
-  margin-bottom: 1rem;
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.dropdown-link {
-  display: block;
-  text-decoration: none;
-  color: #6c757d;
-  padding: 0.5rem 0;
-  transition: all 0.3s ease;
-  border-radius: 4px;
-}
-
-.dropdown-link:hover {
-  color: #228be6;
-  padding-left: 0.5rem;
-}
-
-.dropdown-link h5 {
-  margin: 0;
-  font-size: 0.9rem;
-  font-weight: 500;
 }
 
 @keyframes fadeInDown {

@@ -61,7 +61,7 @@ const Contact = () => {
   return (
     <section>
       <Sidebar />
-      <div className="container" >
+      <div className="container contact">
         <div>
           <h1 style={{ padding: '3rem 1rem' }}>1:1 문의</h1>
           <h2>(필수) 개인정보 수집 이용에 대한 동의</h2>

@@ -144,3 +144,17 @@
   transform: none !important;
   box-shadow: none !important;
 }
+
+@media (max-width : 768px) {
+  .faq-tab {
+    padding: 0.6rem 1.2rem;
+    font-size: 12px;
+  }
+}
+
+@media (max-width : 768px) {
+  .faq-tab {
+    padding: 0.5rem 1.0rem;
+    font-size: 10px;
+  }
+}
