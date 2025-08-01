@@ -104,7 +104,7 @@ const Contact = () => {
               <div style={{ display: 'flex', paddingTop: '20px' }}>
                 <h5>개인정보 수집 및 이용에 동의합니다.</h5>
                 <input
-                  style={{ width: '20px' }}
+                  style={{ width: '20px', marginLeft : '1rem' }}
                   type="checkbox"
                   name="privacy_agree"
                   checked={formData.privacy_agree}

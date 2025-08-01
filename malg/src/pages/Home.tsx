@@ -32,12 +32,12 @@ const Home = () => {
 
     return <>
         <section>
-            <img src={home1} alt="Product" className='home1_img' />
+            <img src={home1} alt="Product" className={`home1_img ${inView1 ? 'fade-in-up' : ''}`} />
             <div className='container'>
                 <div ref={ref1} className={`home1 home ${inView1 ? 'fade-in-up' : ''}`}>
                     <h1>Bring comfort to both fish and people</h1>
                     <h2>사람과 물고기 모두가 편안한 세상을 꿈꾸다</h2>
-                    <div className='home2_img' ></div>
+                    <div className='home2_img' />
                 </div>
                 <div ref={ref2} className={`home2 home ${inView2 ? 'fade-in-up' : ''}`}>
                     <div>

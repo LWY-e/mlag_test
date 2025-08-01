@@ -494,6 +494,11 @@ section {
   .detail-content iframe {
     height: 400px;
   }
+
+  section {
+    margin-top : 60px;
+  }
+
 }
 
 @media (max-width: 480px) {

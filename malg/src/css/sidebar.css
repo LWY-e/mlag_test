@@ -1,5 +1,6 @@
 .sidebar-container {
-  width: 150px; /* Adjust as needed */
+  width: 150px;
+  /* Adjust as needed */
   padding: 4rem 0 0 1rem;
   z-index: 100;
 }
@@ -41,9 +42,14 @@
   font-weight: 500;
 }
 
-@media (max-width : 768px){
+@media (max-width : 768px) {
   .sidebar-menu h3 {
     font-size: 12px;
+  }
+
+  .sidebar-container {
+    width: 120px;
+    /* Adjust as needed */
   }
 
   .sidebar-menu h4 {

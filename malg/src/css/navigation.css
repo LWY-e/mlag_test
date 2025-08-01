@@ -85,6 +85,14 @@
   .navbar a {
     margin: 0 0.7rem;
   }
+
+  .navbar {
+    height: 60px;
+  }
+
+  .nav_logo1 {
+    width: 30px;
+  }
 }
 
 

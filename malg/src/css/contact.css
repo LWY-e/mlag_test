@@ -43,38 +43,6 @@ textarea {
     width: 100%;
 }
 
-.contact_notice p {
-    font-size: 15px;
-    line-height: 24px;
-}
-
-.contact_notice strong {
-    font-size: 15px;
-    color: gray;
-    line-height: 24px;
-}
-
-.contact_notice input {
-    width: auto;
-    height: auto;
-}
-
-.contact_agree {
-    display: flex;
-    padding-top: 5px;
-
-}
-
-.contact_agree h5 {
-    padding-bottom: 0;
-    font-size: 15px;
-    padding-left: 5px;
-}
-
-.contact_agree input {
-    margin: 0;
-}
-
 .contact_button {
     background-color: #312F2D;
     border: none;
@@ -112,6 +80,10 @@ textarea {
     .privacy-policy-box p,
     .privacy-policy-box strong {
         font-size: 12px;
+    }
+
+    .contact h5 {
+        font-size: 14px;
     }
 
 
