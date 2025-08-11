@@ -156,21 +156,19 @@ const Product = () => {
             <button onClick={() => setShowForm(true)}>질문하기</button>
             {showForm && (
               <form onSubmit={handleSubmit}>
-                <div>
-                  <label htmlFor="author">작성자:</label>
-                  <input
-                    type="text"
-                    value={author}
-                    onChange={(e) => setAuthor(e.target.value)}
-                    required
-                  />
-                </div>
-                <div>
-                  <label htmlFor="title">제목:</label>
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                  <span >제목:</span>
                   <input
                     type="text"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
+                    required
+                  />
+                  <span >작성자:</span>
+                  <input
+                    type="text"
+                    value={author}
+                    onChange={(e) => setAuthor(e.target.value)}
                     required
                   />
                 </div>
