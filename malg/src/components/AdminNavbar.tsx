@@ -22,6 +22,7 @@ const AdminNavbar = () => {
           <Link to="/admin/notice"><span>공지사항</span></Link>
           <Link to="/admin/faq"><span>FAQ</span></Link>
           <Link to="/admin/self"><span>관리팁</span></Link>
+          <Link to="/admin/qna"><span>Q&A</span></Link>
         </div>
         <div></div>
       </div>

@@ -14,6 +14,7 @@ import NoticeDetail from '../pages/NoticeDetail';
 import Faq from '../pages/Faq';
 import Self from '../pages/Self';
 import SelfDetail from '../pages/SelfDetail';
+import QnaDetail from '../pages/QnaDetail'
 
 import AdminLogin from '../pages/admin/AdminLogin';
 import AdminNotice from '../pages/admin/AdminNotice';
@@ -24,6 +25,8 @@ import AdminFaq from '../pages/admin/AdminFaq';
 import AdminSelfWrite from '../pages/admin/AdminSelfWrite';
 import AdminSelf from '../pages/admin/AdminSelf';
 import AdminSelfDetail from '../pages/admin/AdminSelfDetail';
+import AdminQna from '../pages/admin/AdminQna';
+import AdminQnaDetail from '../pages/admin/AdminQnaDetail';
 
 const routes: RouteObject[] = [
   {
@@ -40,6 +43,7 @@ const routes: RouteObject[] = [
       { path: 'notice', element: <Notice /> },
       { path: 'notice/:id', element: <NoticeDetail /> },
       { path: 'faq', element: <Faq /> },
+      { path: 'qna/:id', element: <QnaDetail /> },
     ],
   },
   {
@@ -58,6 +62,8 @@ const routes: RouteObject[] = [
       { path: 'self', element: <AdminSelf /> },
       { path: 'self/write', element: <AdminSelfWrite /> },
       { path: 'self/:id', element: <AdminSelfDetail /> },
+      { path: 'qna', element: <AdminQna /> },
+      { path: 'qna/:id', element: <AdminQnaDetail /> },
 
 
       { index: true, element: <Navigate to="/admin/notice" /> }, // 기본 리디렉션

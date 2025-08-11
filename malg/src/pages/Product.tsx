@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import axios from 'axios';
+import { useNavigate } from 'react-router-dom'; // 라우팅을 위한 훅
 
 import product_sub from '@assets/product/product_sub.png'
 import black1 from '@assets/product/black1.png';
@@ -23,11 +25,63 @@ import '@css/product.css';
 
 import ImageSlider from '../components/ImageSlider';
 
+interface QnaItem {
+  id: number;
+  title: string;
+  content: string;
+  author: string;
+  created_at: string;
+  answer: string;
+  answer_at: string;
+}
+
 
 const Product = () => {
   useImagePreloader([product_sub, black_com, white_com, img1, img2, img4, img5, img6, img7, img8, img9]);
   const [activeTab, setActiveTab] = useState('productInfo'); // Default active tab
   const [selectedProductImage, setSelectedProductImage] = useState(white2); // Default to white2
+  const [showForm, setShowForm] = useState(false);
+  const [title, setTitle] = useState('');
+  const [content, setContent] = useState('');
+  const [author, setAuthor] = useState('');
+  const [qna, setQna] = useState<QnaItem[]>([]);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchNotices = async () => {
+      try {
+        const response = await axios.get('/qna/list');
+        setQna(response.data);
+      } catch (error) {
+        console.error('공지사항 불러오기 실패:', error);
+      }
+    };
+
+    fetchNotices();
+  }, []);
+
+  const handleClick = (id: number) => {
+    navigate(`/qna/${id}`);
+  };
+
+  const handleSubmit = async (e: { preventDefault: () => void; }) => {
+    e.preventDefault();
+
+    if (!title.trim() || !content.trim() || !author.trim()) {
+      alert('제목과 질문, 작성자를 모두 입력해주세요.');
+      return;
+    }
+    try {
+      await axios.post('/qna/create', { title, author, content });
+      alert('질문이 등록되었습니다.');
+      setContent('');
+      setAuthor('');
+      setShowForm(false);
+    } catch (error) {
+      console.error('Error submitting content:', error);
+      alert('질문 등록에 실패했습니다.');
+    }
+  };
 
   const renderContent = () => {
     switch (activeTab) {
@@ -82,8 +136,55 @@ const Product = () => {
       case 'qa':
         return (
           <div className='product_qa_container'>
-            <h3>Q&A 내용이 여기에 표시됩니다.</h3>
-            {/* Add your Q&A content here */}
+            <div className="list-item">
+              <h5 style={{ width: '70%', fontWeight: '500' }} className="list-title">제목</h5>
+              <h5 style={{ width: '15%', fontWeight: '500' }} className="list-title">작성자</h5>
+              <h5 style={{ width: '15%', fontWeight: '500' }} className="list-title">작성날짜</h5>
+            </div>
+            {qna.length > 0 ? (
+              qna.map((qna) => (
+                <div key={qna.id} className="list-item" onClick={() => handleClick(qna.id)}>
+                  <h5 style={{ width: '70%' }} className="list-title">{qna.title}</h5>
+                  <h5 style={{ width: '15%' }} className="list-title">{qna.author}</h5>
+                  <h5 style={{ width: '15%' }} className="list-title">{qna.created_at.slice(0, 10)}</h5>
+                </div>
+              ))
+            ) : (
+              <p style={{ textAlign: 'center', padding: '20px' }}>검색 결과가 없습니다.</p>
+            )}
+
+            <button onClick={() => setShowForm(true)}>질문하기</button>
+            {showForm && (
+              <form onSubmit={handleSubmit}>
+                <div>
+                  <label htmlFor="author">작성자:</label>
+                  <input
+                    type="text"
+                    value={author}
+                    onChange={(e) => setAuthor(e.target.value)}
+                    required
+                  />
+                </div>
+                <div>
+                  <label htmlFor="title">제목:</label>
+                  <input
+                    type="text"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    required
+                  />
+                </div>
+                <div>
+                  <textarea
+                    value={content}
+                    onChange={(e) => setContent(e.target.value)}
+                    required
+                    style={{ height: '100px' }}
+                  >
+                  </textarea>
+                </div>
+                <button type="submit" className="submit-btn">등록</button>              </form>
+            )}
           </div>
         );
       case 'componentsInfo':

@@ -10,6 +10,7 @@ const noticeRoutes = require('./routes/notice');
 const contactRouter = require('./routes/contact');
 const faqRouter = require('./routes/faq');
 const selfRouter = require('./routes/self');
+const qnaRouter = require('./routes/qna');
 
 // 미들웨어
 app.use(cors());
@@ -37,6 +38,7 @@ app.use('/contact', contactRouter);
 app.use('/notice', noticeRoutes);
 app.use('/faq', faqRouter);
 app.use('/self', selfRouter);
+app.use('/qna', qnaRouter);
 
 // 모든 API 라우트 뒤에 이 핸들러를 추가하여 React 앱을 제공
 app.get('*', (req, res) => {
