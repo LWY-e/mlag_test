@@ -8,6 +8,7 @@ const AdminNoticeEdit = () => {
     const [title, setTitle] = useState('');
     const [content, setContent] = useState('');
     const [createdAt, setCreatedAt] = useState('');
+    const [imagePath, setImagePath] = useState('');
 
     useEffect(() => {
         axios
@@ -16,6 +17,7 @@ const AdminNoticeEdit = () => {
                 setTitle(res.data.title);
                 setContent(res.data.content.replace(/<br\s*\/?>/g, '\n'));
                 setCreatedAt(res.data.created_at);
+                setImagePath(res.data.image_path)
             })
             .catch((err) => {
                 console.error('공지사항 불러오기 실패:', err);
@@ -30,6 +32,7 @@ const AdminNoticeEdit = () => {
             .put(`/notice/update/${id}`, {
                 title,
                 content: updatedContent,
+                imagePath
             })
             .then(() => {
                 alert('수정이 완료되었습니다.');
@@ -59,6 +62,16 @@ const AdminNoticeEdit = () => {
                     rows={15}
                     style={{ width: '100%', marginTop: '1rem', padding: '1rem' }}
                 />
+                <div className="form-group">
+                    <input
+                        type="file"
+                        onChange={(e) => setImagePath(e.target.value)}
+                    />
+                </div>
+                <div className="detail-content">
+                    {imagePath && <img src={imagePath} alt={'Image'} style={{ maxWidth: '100%' }} />}
+                </div>
+
                 <button onClick={handleSave} style={{ marginTop: '1rem' }}>
                     수정 저장
                 </button>

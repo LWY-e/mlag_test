@@ -7,6 +7,7 @@ interface Notice {
     title: string;
     content: string;
     created_at: string;
+    image_path: string;
 }
 
 const NoticeDetail = () => {
@@ -99,6 +100,7 @@ const NoticeDetail = () => {
 
                 <div className="detail-content">
                     <div dangerouslySetInnerHTML={{ __html: notice.content }} />
+                    {notice.image_path && <img src={notice.image_path} alt={'Notice'} style={{ maxWidth: '100%' }} />}
                 </div>
 
                 <div style={{ marginTop: '2rem' }}>
