@@ -4,7 +4,7 @@ import AdminFaqItem from '../../components/AdminFaqItem';
 import '../../css/faq.css';
 import { Link } from 'react-router-dom';
 
-const categories = ['제품', '주문/결제', '배송', '취소', '반품/교환', 'A/S', '기타'];
+const categories = ['제품', '주문/결제', 'A/S', '기타'];
 
 type Faq = {
     id: number;

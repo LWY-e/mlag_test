@@ -5,7 +5,7 @@ import Layout from '../layouts/Layout';
 import AdminLayout from '../layouts/AdminLayout';
 
 import Home from '../pages/Home';
-import About from '../pages/About';
+import Company from '../pages/Company';
 import Product from '../pages/Product';
 import Support from '../pages/Support';
 import Contact from '../pages/Contact';
@@ -34,7 +34,7 @@ const routes: RouteObject[] = [
     element: <Layout />,
     children: [
       { path: '', element: <Home /> },
-      { path: 'about', element: <About /> },
+      { path: 'company', element: <Company /> },
       { path: 'product', element: <Product /> },
       { path: 'support', element: <Support /> },
       { path: 'contact', element: <Contact /> },

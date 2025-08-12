@@ -13,7 +13,7 @@ const Footer = () => {
                 <h4>위치</h4>
             </div>
             <h5>
-                에코피스(주) | 채인원 | 사업자등록번호 : 410-86-69272 | ecopeace7@naver.com
+                에코피스(주) | 채인원 | 사업자등록번호 : 410-86-69272 | malg-official@naver.com
             </h5>
             <h5>
                 통신판매업신고 : 제 2020-광주북구-0371 호 | 호스팅제공자 : Ecopeace Inc.

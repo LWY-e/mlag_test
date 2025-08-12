@@ -6,7 +6,7 @@ const AdminFaqWrite = () => {
     const [question, setQuestion] = useState('');
     const [answer, setAnswer] = useState('');
     const [category, setCategory] = useState('');
-    const categories = ['제품', '주문/결제', '배송', '취소', '반품/교환', 'A/S', '기타'];
+    const categories = ['제품', '주문/결제', 'A/S', '기타'];
 
 
     const handleSubmit = async (e: { preventDefault: () => void; }) => {
