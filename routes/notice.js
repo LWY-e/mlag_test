@@ -3,11 +3,18 @@ const router = express.Router();
 const db = require('../db');
 const multer = require('multer');
 const path = require('path');
+const fs = require('fs');
+
+// 업로드 디렉토리 생성
+const uploadDir = path.join(__dirname, '..', 'malg', 'public', 'notice');
+if (!fs.existsSync(uploadDir)) {
+    fs.mkdirSync(uploadDir, { recursive: true });
+}
 
 // Multer 설정
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
-        cb(null, 'malg/public/notice/');
+        cb(null, uploadDir);
     },
     filename: (req, file, cb) => {
         cb(null, Date.now() + path.extname(file.originalname));
@@ -71,16 +78,42 @@ router.post('/create', (req, res) => {
 // 공지사항 삭제
 router.delete('/delete/:id', (req, res) => {
     const { id } = req.params;
-    const query = 'DELETE FROM malg_notice WHERE id = ?';
-    db.query(query, [id], (err, result) => {
+
+    // 먼저 이미지 경로를 가져옵니다.
+    const getImagePathQuery = 'SELECT image_path FROM malg_notice WHERE id = ?';
+    db.query(getImagePathQuery, [id], (err, results) => {
         if (err) {
-            console.error('공지사항 삭제 실패:', err);
+            console.error('이미지 경로 조회 실패:', err);
             return res.status(500).send('서버 오류');
         }
-        if (result.affectedRows === 0) {
-            return res.status(404).send('공지사항을 찾을 수 없습니다.');
+
+        if (results.length > 0 && results[0].image_path) {
+            const imagePath = results[0].image_path;
+            const absoluteImagePath = path.join(__dirname, '..', 'malg', 'public', imagePath);
+
+            // 이미지 파일 삭제
+            if (fs.existsSync(absoluteImagePath)) {
+                try {
+                    fs.unlinkSync(absoluteImagePath);
+                } catch (error) {
+                    console.error('이미지 파일 삭제 실패:', error);
+                    // 여기서 오류를 반환할 수도 있지만, 일단 공지사항 삭제는 계속 진행합니다.
+                }
+            }
         }
-        res.send('공지사항이 성공적으로 삭제되었습니다.');
+
+        // 공지사항 삭제
+        const deleteQuery = 'DELETE FROM malg_notice WHERE id = ?';
+        db.query(deleteQuery, [id], (err, result) => {
+            if (err) {
+                console.error('공지사항 삭제 실패:', err);
+                return res.status(500).send('서버 오류');
+            }
+            if (result.affectedRows === 0) {
+                return res.status(404).send('공지사항을 찾을 수 없습니다.');
+            }
+            res.send('공지사항이 성공적으로 삭제되었습니다.');
+        });
     });
 });
 
