@@ -1,0 +1,9 @@
+.bi {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bi>img {
+    width: 60%;
+}

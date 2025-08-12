@@ -88,7 +88,7 @@ const Home = () => {
                 <div ref={ref4} className={`home4 home ${inView4 ? 'fade-in-up' : ''}`}>
                     <h1>Connect With Us</h1>
                     <h4>Schedule a quick call to learn how Area can turn your regional data into a powerful advantage.</h4>
-                    <button><a href='/product'><p>Learn More</p></a></button>
+                    <button><a href='/contact'><p>Learn More</p></a></button>
                 </div>
             </div>
         </section>

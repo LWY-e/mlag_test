@@ -15,20 +15,20 @@ router.post('/', async (req, res) => {
     service: 'naver',
     auth: {
       user: "dipblu0808@naver.com", // .env에 저장
-      pass: "2VDQKN748L1P"
+      pass: "PHCTDE7U1JFC"
     }
   });
 
   const mailOptions = {
-    from: process.env.NAVER_USER,
+    from: 'dipblu0808@naver.com',
     to: 'malg-official@naver.com', // 수신자
+    subject: `${email}에서 온 MALG 문의 내용입니다.`,
     text: `
       이름: ${name}
       회사: ${company}
       연락처: ${phone}
       이메일: ${email}
 
-      문의 내용:
       ${message}
     `
   };
