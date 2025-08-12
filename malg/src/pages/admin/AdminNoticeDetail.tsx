@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useParams, useNavigate } from 'react-router-dom';
 
-const AdminNoticeEdit = () => {
+const AdminNoticeDetail = () => {
     const { id } = useParams();
     const navigate = useNavigate();
     const [title, setTitle] = useState('');
     const [content, setContent] = useState('');
     const [createdAt, setCreatedAt] = useState('');
-    const [imagePath, setImagePath] = useState('');
+    const [image_path, setImagePath] = useState('');
+    const [image, setImage] = useState<File | null>(null);
 
     useEffect(() => {
         axios
@@ -25,14 +26,39 @@ const AdminNoticeEdit = () => {
             });
     }, [id]);
 
-    const handleSave = () => {
+    const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        if (e.target.files) {
+            setImage(e.target.files[0]);
+        }
+    };
+
+    const handleSave = async () => {
+        let new_image_path = image_path;
+        if (image) {
+            const formData = new FormData();
+            formData.append('image', image);
+
+            try {
+                const res = await axios.post('/notice/upload', formData, {
+                    headers: {
+                        'Content-Type': 'multipart/form-data',
+                    },
+                });
+                new_image_path = res.data.filePath;
+            } catch (error) {
+                console.error('이미지 업로드 실패:', error);
+                alert('이미지 업로드 중 오류가 발생했습니다.');
+                return;
+            }
+        }
+
         const updatedContent = content.replace(/\n/g, '<br>');
 
         axios
             .put(`/notice/update/${id}`, {
                 title,
                 content: updatedContent,
-                imagePath
+                image_path: new_image_path,
             })
             .then(() => {
                 alert('수정이 완료되었습니다.');
@@ -65,11 +91,11 @@ const AdminNoticeEdit = () => {
                 <div className="form-group">
                     <input
                         type="file"
-                        onChange={(e) => setImagePath(e.target.value)}
+                        onChange={handleImageChange}
                     />
                 </div>
                 <div className="detail-content">
-                    {imagePath && <img src={imagePath} alt={'Image'} style={{ maxWidth: '100%' }} />}
+                    {image_path && <img src={image_path} alt={'Image'} style={{ maxWidth: '100%' }} />}
                 </div>
 
                 <button onClick={handleSave} style={{ marginTop: '1rem' }}>
@@ -80,4 +106,4 @@ const AdminNoticeEdit = () => {
     );
 };
 
-export default AdminNoticeEdit;
+export default AdminNoticeDetail;

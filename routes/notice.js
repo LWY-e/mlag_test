@@ -66,21 +66,7 @@ router.post('/create', (req, res) => {
 });
 
 // 공지사항 수정
-router.put('/update/:id', (req, res) => {
-    const { id } = req.params;
-    const { title, content, image_path } = req.body;
-    const query = 'UPDATE malg_notice SET title = ?, content = ?, image_path = ? WHERE id = ?';
-    db.query(query, [title, content, image_path, id], (err, result) => {
-        if (err) {
-            console.error('공지사항 수정 실패:', err);
-            return res.status(500).send('서버 오류');
-        }
-        if (result.affectedRows === 0) {
-            return res.status(404).send('공지사항을 찾을 수 없습니다.');
-        }
-        res.send('공지사항이 성공적으로 수정되었습니다.');
-    });
-});
+
 
 // 공지사항 삭제
 router.delete('/delete/:id', (req, res) => {

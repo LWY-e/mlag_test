@@ -18,6 +18,7 @@ app.use(express.json());
 
 // React 앱의 정적 파일 제공
 app.use(express.static(path.join(__dirname, './malg/dist')));
+app.use('/notice', express.static(path.join(__dirname, './malg/public/notice')));
 
 // DB 객체를 요청에 추가
 app.use((req, res, next) => {
