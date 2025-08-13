@@ -39,11 +39,11 @@ const Sidebar = () => {
             <Link to="https://pf.kakao.com/_xcCVwn">카카오톡 상담</Link>
           </h4>
         </li>
-        <h4>
+        {/* <h4>
           <li>
             <Link to="">고객센터</Link>
           </li>
-        </h4>
+        </h4> */}
       </ul>
     </div>
   );
