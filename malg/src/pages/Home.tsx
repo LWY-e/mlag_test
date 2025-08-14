@@ -27,7 +27,7 @@ const Home = () => {
         return match ? `https://www.youtube.com/embed/${match[1]}` : null;
     };
 
-    const youtubeEmbedUrl = getYouTubeEmbedUrl('https://www.youtube.com/watch?v=XySF0SrhS80');
+    const youtubeEmbedUrl = getYouTubeEmbedUrl('https://www.youtube.com/watch?v=ES-38DmUoJU');
 
 
     return <>
@@ -82,7 +82,7 @@ const Home = () => {
                             title="YouTube video player"
                         ></iframe>
                     ) : (
-                        <div dangerouslySetInnerHTML={{ __html: 'https://www.youtube.com/watch?v=XySF0SrhS80' }} />
+                        <div dangerouslySetInnerHTML={{ __html: 'https://www.youtube.com/watch?v=ES-38DmUoJU' }} />
                     )}
                 </div>
                 <div ref={ref4} className={`home4 home ${inView4 ? 'fade-in-up' : ''}`}>

@@ -10,6 +10,7 @@ const AdminNoticeDetail = () => {
     const [createdAt, setCreatedAt] = useState('');
     const [image_path, setImagePath] = useState('');
     const [image, setImage] = useState<File | null>(null);
+    const [imagePreview, setImagePreview] = useState<string>('');
 
     useEffect(() => {
         axios
@@ -27,8 +28,14 @@ const AdminNoticeDetail = () => {
     }, [id]);
 
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        if (e.target.files) {
-            setImage(e.target.files[0]);
+        if (e.target.files && e.target.files[0]) {
+            const file = e.target.files[0];
+            setImage(file);
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setImagePreview(reader.result as string);
+            }
+            reader.readAsDataURL(file);
         }
     };
 
@@ -95,7 +102,11 @@ const AdminNoticeDetail = () => {
                     />
                 </div>
                 <div className="detail-content">
-                    {image_path && <img src={image_path} alt={'Image'} style={{ maxWidth: '100%' }} />}
+                    {imagePreview ? (
+                        <img src={imagePreview} alt="Preview" style={{ maxWidth: '100%' }} />
+                    ) : (
+                        image_path && <img src={image_path} alt={'Image'} style={{ maxWidth: '100%' }} />
+                    )}
                 </div>
 
                 <button onClick={handleSave} style={{ marginTop: '1rem' }}>
