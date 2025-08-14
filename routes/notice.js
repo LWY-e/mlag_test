@@ -73,6 +73,25 @@ router.post('/create', (req, res) => {
 });
 
 // 공지사항 수정
+router.put('/update/:id', (req, res) => {
+    const { id } = req.params;
+    const { title, content, image_path } = req.body;
+
+    const sql = `
+    UPDATE malg_notice
+    SET title = ?, content = ?, image_path = ?
+    WHERE id = ?
+  `;
+
+    connection.query(sql, [title, content, image_path, id], (err, result) => {
+        if (err) {
+            console.error('공지사항 수정 오류:', err);
+            return res.status(500).json({ error: '서버 오류' });
+        }
+
+        res.status(200).json({ message: '공지사항이 성공적으로 수정되었습니다.' });
+    });
+});
 
 
 // 공지사항 삭제
