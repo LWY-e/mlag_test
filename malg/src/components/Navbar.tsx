@@ -16,9 +16,9 @@ const Navbar = () => {
         </Link>
 
         <div className="navbar-menu">
-          {/* <Link to="/company" className="navbar-item">
+          <Link to="/company" className="navbar-item">
             <span>회사소개</span>
-          </Link> */}
+          </Link>
 
           <Link to="/product" className="navbar-item">
             <span>제품소개</span>
