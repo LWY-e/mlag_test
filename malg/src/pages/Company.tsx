@@ -1,8 +1,11 @@
 import '@css/company.css'
 
 import logo from '@assets/logo/malg4.png'
+import useImagePreloader from '../hooks/useImagePreloader';
 
 const Company = () => {
+    useImagePreloader([logo]);
+
     return (
         <section>
             <div className="container company">

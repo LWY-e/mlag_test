@@ -108,6 +108,7 @@ const SelfDetail = () => {
                         <iframe
                             width="100%"
                             src={youtubeEmbedUrl}
+                            loading="lazy"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowFullScreen
                             title="YouTube video player"

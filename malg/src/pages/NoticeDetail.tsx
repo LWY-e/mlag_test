@@ -100,7 +100,7 @@ const NoticeDetail = () => {
 
                 <div className="detail-content">
                     <div dangerouslySetInnerHTML={{ __html: notice.content }} />
-                    {notice.image_path && <img src={notice.image_path} alt={notice.title} style={{ maxWidth: '100%' }} />}
+                    {notice.image_path && <img src={notice.image_path} alt={notice.title} style={{ maxWidth: '100%' }} loading="lazy" />}
                 </div>
 
                 <div style={{ marginTop: '2rem' }}>

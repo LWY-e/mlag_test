@@ -93,7 +93,7 @@ const Self = () => {
                                 return (
                                     <div key={item.id} className="list-item" onClick={() => handleClick(item.id)}>
                                         {thumbnailUrl && (
-                                            <img src={thumbnailUrl} alt="YouTube Thumbnail" />
+                                            <img src={thumbnailUrl} alt="YouTube Thumbnail" loading="lazy" />
                                         )}
                                         <h5 className="list-title">{item.title}</h5>
                                     </div>
