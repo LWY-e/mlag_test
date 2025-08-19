@@ -136,7 +136,7 @@ const Product = () => {
       case 'qa':
         return (
           <div className='product_qa_container'>
-            <div className="list-item">
+            <div className="list-item title">
               <h5 style={{ width: '70%', fontWeight: '500' }} className="list-title">제목</h5>
               <h5 style={{ width: '15%', fontWeight: '500' }} className="list-title">작성자</h5>
               <h5 style={{ width: '15%', fontWeight: '500' }} className="list-title">작성날짜</h5>
