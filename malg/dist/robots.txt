@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://eco-malg.kr/sitemap.xml
+Sitemap: http://eco-malg.kr/sitemap.xml
