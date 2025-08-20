@@ -35,6 +35,11 @@
     border-radius: 30px;
 }
 
+.white,
+.black {
+    cursor: pointer
+}
+
 .white>div {
     background-color: #bbc2cf;
 }
