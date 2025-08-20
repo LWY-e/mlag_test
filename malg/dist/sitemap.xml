@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://eco-malg.kr/</loc>
+    <loc>http://eco-malg.kr/</loc>
     <lastmod>2023-10-27</lastmod>
     <priority>1.00</priority>
   </url>
   <url>
-    <loc>https://eco-malg.kr/product</loc>
+    <loc>http://eco-malg.kr/product</loc>
     <lastmod>2023-10-27</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://eco-malg.kr/company</loc>
+    <loc>http://eco-malg.kr/company</loc>
     <lastmod>2023-10-27</lastmod>
     <priority>0.80</priority>
   </url>

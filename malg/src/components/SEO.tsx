@@ -13,7 +13,7 @@ const SEO = ({ title, description, keywords, ogImage, ogUrl, schema }: SEOProps)
   const siteName = "맑지(MALG)";
   const fullTitle = `${title} | ${siteName}`;
   const defaultKeywords = "맑지, malg, 리파리움 여과기, 물생활, 관상어, 수경재배, 어항 여과기";
-  const baseUrl = "https://eco-malg.kr"; 
+  const baseUrl = "http://eco-malg.kr"; 
 
   return (
     <Helmet>
