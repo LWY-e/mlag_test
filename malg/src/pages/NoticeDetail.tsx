@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
+import SEO from '../components/SEO';
 
 interface Notice {
     id: number;
@@ -90,6 +91,11 @@ const NoticeDetail = () => {
 
     return (
         <div className="admin-container">
+            <SEO
+                title={`${notice.title} - 공지사항`}
+                description={`맑지(MALG)의 공지사항: ${notice.title}. 자세한 내용을 확인해보세요.`}
+                ogImage={notice.image_path}
+            />
             <div className="content_box">
                 <div className="detail-header">
                     <h1 className="detail-title">{notice.title}</h1>

@@ -22,6 +22,7 @@ import img9 from '@assets/image/product_img9.jpg';
 import useImagePreloader from '../hooks/useImagePreloader';
 
 import '@css/product.css';
+import SEO from '../components/SEO';
 
 import ImageSlider from '../components/ImageSlider';
 
@@ -46,6 +47,19 @@ const Product = () => {
   const [author, setAuthor] = useState('');
   const [qna, setQna] = useState<QnaItem[]>([]);
   const navigate = useNavigate();
+
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "리파리움 여과기 CW-1905T",
+    "image": [ white1, black1 ],
+    "description": "수경식물 식재 공간과 여과 기능이 통합된 어항용 수질 정화장치입니다. 작은 수조에 적합한 컴팩트한 사이즈로 디자인되어, 어항 내부 공간을 깔끔하게 연출할 수 있으며 시야를 방해하지 않습니다.",
+    "sku": "CW-1905T",
+    "brand": {
+      "@type": "Brand",
+      "name": "맑지(MALG)"
+    }
+  };
 
   useEffect(() => {
     const fetchNotices = async () => {
@@ -211,6 +225,12 @@ const Product = () => {
   };
 
   return <section>
+    <SEO
+      title="리파리움 여과기 CW-1905T"
+      description="수경재배와 여과 기능이 통합된 맑지(MALG)의 리파리움 여과기. 컴팩트한 디자인, UV 살균, 디지털 온도계 기능으로 최적의 수조 환경을 만듭니다."
+      ogImage={white2}
+      schema={productSchema}
+    />
     <div className='container product'>
       <div className='product_top'>
         <div className='product_top_left'>
