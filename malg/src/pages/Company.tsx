@@ -1,6 +1,7 @@
 import '@css/company.css'
 
 import logo from '@assets/logo/malg4.png'
+import company5 from '@assets/image/company5.png'
 import useImagePreloader from '../hooks/useImagePreloader';
 import SEO from '../components/SEO';
 
@@ -23,17 +24,26 @@ const Company = () => {
                     </div>
                     <div className='about2'>
                         <div>
-                            <p>
-                                맑지는 단순히 어항 관리 제품을 만드는 것이 아닌, 작은 물속 생명들이 건강하게 살아갈 수 있는 환경, 그리고 사람에게는 심리적 안정감을 주는 공간을 함께 만들어가고자 고민해왔습니다.
-                            </p>
+                            <img src={company5} alt='Logo' />
+                        </div>
+                        <div>
+                            <h1>
+                                Bring comfort to
+                            </h1>
+                            <h1>
+                                Both Fish and People
+                            </h1>
                             <br />
-                            <p>
-                                사용자와 생물 모두의 편안한 물생활을 위해, 제품의 연구부터 개발, 디자인, 제조까지 직접 수행하며 작은 수조 하나에도 생명에 대한 소중한 마음을 담아 하나하나 정성껏 솔루션을 만들어가고 있습니다.
-                            </p>
+                            <p>맑지는 단순히 어항 관리 제품을 만드는 것이 아닌,</p>
+                            <p><strong>작은 물속 생명들이 건강하게 살아갈 수 있는 환경,</strong></p>
+                            <p>그리고 <strong>사람에게는 심리적 안정감을 주는 공간</strong>을</p>
+                            <p>함께 만들어가고자 고민했습니다.</p>
                             <br />
-                            <p>
-                                앞으로도 ‘더 맑은 물, 더 편안한 삶’을 위한 브랜드가 되도록 노력하겠습니다.
-                            </p>
+                            <h5>사용자와 생물 모두의 편안한 물생활을 위해, 제품의 연구부터</h5>
+                            <h5>개발, 디자인, 제조까지 직접 수행하며 작은 수조 하나에도</h5>
+                            <h5>생명에 대한 소중한 마음을 담아 하나하나 정성껏 솔루션을 만들어가고 있습니다.</h5>
+                            <br/>
+                            <h5>앞으로도 '더 맑은 물, 더 편안한 삶'을 위한 브랜드가 되도록 노력하겠습니다.</h5>
                         </div>
                     </div>
                 </div>

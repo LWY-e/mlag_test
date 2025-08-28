@@ -41,8 +41,6 @@
 
 .about2 {
     width: 100%;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.350), rgba(0, 0, 0, 0.1)), url('@assets/product/product_7.jpg');
-    background-size: cover;
     display: flex;
     justify-content: end;
     height: 800px;
@@ -57,14 +55,28 @@
     justify-content: center;
 }
 
-.about2 p {
-    color: white;
+.about2>div:first-child {
+    align-items: center;
+}
+
+.about2 img {
+    width: 60%;
+}
+
+.about2 h1 {
+    color: black;
+    font-size: 36px;
 }
 
 .about2 p {
+    color: black;
     font-size: 20px;
 }
 
+.about2 strong {
+    color: rgb(47, 155, 155);
+    font-size: 20px;
+}
 
 
 .vision {
@@ -124,7 +136,7 @@
 .bi {
     display: flex;
     padding: 5rem;
-    background-color: rgba(216, 216, 216);
+    /* background-color: rgba(216, 216, 216); */
 }
 
 .bi img {
@@ -158,6 +170,11 @@
         width: 100%;
     }
 
+    .about2 img {
+        width: 90%;
+    }
+
+
     .vision {
         flex-direction: column;
     }
@@ -175,37 +192,64 @@
         padding: 3rem;
     }
 
-    .bi > div {
+    .bi>div {
         padding: 2rem;
     }
 }
 
 
 @media (max-width : 768px) {
-    .company p {
+    .about2 h1 {
+        font-size: 24px;
+    }
+
+    .company p,
+    .about2 strong {
         font-size: 15px;
     }
 
-    .company strong {
+    .about1 strong {
         font-size: 24px;
+    }
+
+    .about2 img {
+        width: 90%;
+    }
+
+    .about2 > div {
+        padding: 1rem;
     }
 
     .bi {
         padding: 2rem;
     }
 
-    .bi > div {
+    .bi>div {
         padding: 1rem;
     }
 
 }
 
 @media (max-width : 450px) {
-    .company p {
+    .about2 h1 {
+        font-size: 20px;
+    }
+
+    .about2 img {
+        width: 100%;
+    }
+
+    .about2 > div {
+        padding: 1rem;
+    }
+
+
+    .company p,
+    .about2 strong {
         font-size: 12px;
     }
 
-    .company strong {
+    .about1 strong {
         font-size: 28px;
     }
 

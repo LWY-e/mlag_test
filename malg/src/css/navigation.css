@@ -2,10 +2,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 2rem;
+  padding: 0rem;
   height: 80px;
-  max-width: 1200px;
-  margin: 0 auto;
+  margin: 0 5rem;
 }
 
 .navbar-container {
