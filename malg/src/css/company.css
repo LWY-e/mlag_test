@@ -276,16 +276,16 @@
 }
 
 @media (max-width : 450px) {
-    .about2 h1 {
-        font-size: 20px;
-    }
-
     .about2 img {
-        width: 100%;
+        width: 80%;
     }
 
     .about2>div {
         padding: 1rem;
+    }
+
+    .about2 {
+        flex-direction: column;
     }
 
 
