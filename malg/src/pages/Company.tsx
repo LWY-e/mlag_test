@@ -21,7 +21,7 @@ const Company = () => {
                 <div className='about'>
                     <div className='about1'>
                         <p>맑지는</p>
-                        <p><strong>‘관상어와사람 모두가</strong> </p>
+                        <p><strong>‘관상어와 사람 모두가</strong> </p>
                         <p><strong>편안함을 느낄 수 있는 물생활이 가능할까?’</strong></p>
                         <p>라는 질문에서 시작된 브랜드입니다.</p>
                     </div>

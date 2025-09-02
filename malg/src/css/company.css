@@ -19,13 +19,13 @@
 }
 
 .company p {
-    font-size: 48px;
+    font-size: 42px;
     font-weight: 500;
     color: white;
 }
 
 .company strong {
-    font-size: 48px;
+    font-size: 42px;
 }
 
 .about1,
@@ -61,8 +61,6 @@
     height: 800px;
 }
 
-
-
 .about2>div {
     width: 50%;
     padding: 2rem;
@@ -81,7 +79,7 @@
 
 .about2 h1 {
     color: black;
-    font-size: 56px;
+    font-size: 48px;
     font-family: 'KIMM_Bold';
 }
 
