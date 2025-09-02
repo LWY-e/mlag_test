@@ -114,7 +114,7 @@ const Contact = () => {
             </div>
           </div>
           <h2>문의 내용</h2>
-          <h3>* 항복은 필수 입력사항입니다.</h3>
+          <h3>* 항목은 필수 입력사항입니다.</h3>
           <form onSubmit={handleSubmit}>
             <div className="contact_row">
               <div>
