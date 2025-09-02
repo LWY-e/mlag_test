@@ -1,8 +1,9 @@
 import '@css/company.css'
 
-import logo1 from '@assets/logo/malg4.png'
-import logo2 from '@assets/logo/malg3.png'
-import logo3 from '@assets/logo/malg1.png'
+import logo1 from '@assets/logo/company_logo1.png'
+import logo2 from '@assets/logo/company_logo2.png'
+import logo3 from '@assets/logo/company_logo3.png'
+import logo4 from '@assets/logo/company_logo4.png'
 import company5 from '@assets/image/company5.png'
 import useImagePreloader from '../hooks/useImagePreloader';
 import SEO from '../components/SEO';
@@ -11,7 +12,7 @@ const Company = () => {
     useImagePreloader([logo1, logo2, logo3]);
 
     return (
-        <section>
+        <section className='company_section'>
             <SEO
                 title="브랜드 스토리"
                 description="더 맑은 물, 더 편안한 삶을 위한 맑지(MALG)의 비전과 미션. 생명에 대한 소중한 마음을 담아 솔루션을 만들어갑니다."
@@ -19,9 +20,9 @@ const Company = () => {
             <div className="container company">
                 <div className='about'>
                     <div className='about1'>
-                        <p><strong>맑지</strong>는
-                            ‘<strong>관상어</strong>와 <strong>사람</strong> 모두가 </p>
-                        <p>편안함을 느낄 수 있는 물생활이 가능할까?’</p>
+                        <p>맑지는</p>
+                        <p><strong>‘관상어와사람 모두가</strong> </p>
+                        <p><strong>편안함을 느낄 수 있는 물생활이 가능할까?’</strong></p>
                         <p>라는 질문에서 시작된 브랜드입니다.</p>
                     </div>
                     <div className='about2'>
@@ -73,25 +74,27 @@ const Company = () => {
                     </div>
                     <div className='bi_right'>
                         <div>
-                            <p>Corporate Identity</p>
+                            <h2 >Corporate Identity</h2>
                             <div className='bi1'>
-                                <img src={logo1} alt='Logo' />
+                                <img src={logo4} alt='Logo' />
                             </div>
                         </div>
                         <div>
-                            <p>Color</p>
                             <div className='bi2'>
+                                <h2>Color</h2>
                                 <div>
-                                    <img src={logo1} alt='Logo' />
-                                    <p>Brand Color</p>
-                                </div>
-                                <div>
-                                    <img src={logo2} alt='Logo' />
-                                    <p>White</p>
-                                </div>
-                                <div>
-                                    <img src={logo3} alt='Logo' />
-                                    <p>Black</p>
+                                    <div>
+                                        <img src={logo1} alt='Logo' />
+                                        <p>Brand Color</p>
+                                    </div>
+                                    <div>
+                                        <img src={logo2} alt='Logo' />
+                                        <p>White</p>
+                                    </div>
+                                    <div>
+                                        <img src={logo3} alt='Logo' />
+                                        <p>Black</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>

@@ -5,6 +5,7 @@
   padding: 0rem;
   height: 80px;
   margin: 0 5rem;
+  background-color: transparent;
 }
 
 .navbar-container {
@@ -13,7 +14,7 @@
   width: 100%;
   background: #fff;
   color: #222;
-  z-index: 1000;
+  z-index: 900;
 }
 
 .navbar-logo {
