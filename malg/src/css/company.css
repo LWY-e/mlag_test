@@ -35,8 +35,6 @@
     width: 100%;
 }
 
-
-
 .about1 p {
     font-family: 'KIMM_Light';
 }
@@ -51,7 +49,7 @@
     align-items: center;
     background-image: linear-gradient(rgba(0, 0, 0, 0.527), rgba(0, 0, 0, 0.5)), url('@assets/image/company2.png');
     background-size: cover;
-    height: 500px;
+    height: 600px;
 
 }
 
