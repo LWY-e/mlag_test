@@ -229,8 +229,7 @@ const Product = () => {
       title="리파리움 여과기 CW-1905T"
       description="수경재배와 여과 기능이 통합된 맑지(MALG)의 리파리움 여과기. 컴팩트한 디자인, UV 살균, 디지털 온도계 기능으로 최적의 수조 환경을 만듭니다."
       ogImage={white2}
-      schema={productSchema}
-    />
+      schema={productSchema} canonicalUrl={''}    />
     <div className='container product'>
       <div className='product_top'>
         <div className='product_top_left'>

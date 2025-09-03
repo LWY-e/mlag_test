@@ -35,8 +35,7 @@ const Home = () => {
         <SEO
             title="사람과 물고기 모두가 편안한 물생활"
             description="맑지(MALG)는 관상어와 사람 모두가 편안함을 느낄 수 있는 물생활을 위한 브랜드입니다. 새로운 시선의 리파리움 여과기를 만나보세요."
-            ogImage={home1}
-        />
+            ogImage={home1} canonicalUrl={''} />
         <section>
             <img src={home1} alt="Product" className={`home1_img ${inView1 ? 'fade-in-up' : ''}`} />
             <div className='container'>

@@ -15,8 +15,7 @@ const Company = () => {
         <section className='company_section'>
             <SEO
                 title="브랜드 스토리"
-                description="더 맑은 물, 더 편안한 삶을 위한 맑지(MALG)의 비전과 미션. 생명에 대한 소중한 마음을 담아 솔루션을 만들어갑니다."
-            />
+                description="더 맑은 물, 더 편안한 삶을 위한 맑지(MALG)의 비전과 미션. 생명에 대한 소중한 마음을 담아 솔루션을 만들어갑니다." canonicalUrl={''}            />
             <div className="container company">
                 <div className='about'>
                     <div className='about1'>
