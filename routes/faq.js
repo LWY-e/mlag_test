@@ -26,31 +26,11 @@ router.post('/create', (req, res) => {
 
 router.get('/list', (req, res) => {
     const sql = 'SELECT * FROM malg_faq ORDER BY id DESC';
-
-    req.db.query(sql, (err, results) => {
+ 
+    connection.query(sql, (err, results) => {
         if (err) {
             console.error('faq 조회 오류:', err);
-
-            // 연결 오류인 경우 재연결 시도
-            if (err.code === 'ECONNRESET' || err.code === 'PROTOCOL_ENQUEUE_AFTER_FATAL_ERROR') {
-                req.db.connect((connectErr) => {
-                    if (connectErr) {
-                        console.error('DB 재연결 실패:', connectErr);
-                        return res.status(500).send('데이터베이스 연결 오류');
-                    }
-                    // 재연결 성공 시 쿼리 재시도
-                    req.db.query(sql, (retryErr, retryResults) => {
-                        if (retryErr) {
-                            console.error('재시도 실패:', retryErr);
-                            return res.status(500).send('데이터 조회 실패');
-                        }
-                        res.json(retryResults);
-                    });
-                });
-                return;
-            }
-
-            return res.status(500).send('데이터 조회 실패');
+            return res.status(500).json({ error: 'FAQ 목록을 불러오는 데 실패했습니다.' });
         }
         res.json(results);
     });

@@ -15,7 +15,7 @@ const Company = () => {
         <section className='company_section'>
             <SEO
                 title="브랜드 스토리"
-                description="더 맑은 물, 더 편안한 삶을 위한 맑지(MALG)의 비전과 미션. 생명에 대한 소중한 마음을 담아 솔루션을 만들어갑니다." canonicalUrl={''}            />
+                description="더 맑은 물, 더 편안한 삶을 위한 맑지(MALG)의 비전과 미션. 생명에 대한 소중한 마음을 담아 솔루션을 만들어갑니다." canonicalUrl={'http://eco-malg.kr/company'}            />
             <div className="container company">
                 <div className='about'>
                     <div className='about1'>
@@ -26,7 +26,7 @@ const Company = () => {
                     </div>
                     <div className='about2'>
                         <div>
-                            <img src={company5} alt='Logo' />
+                            <img src={company5} alt='맑지(MALG) 제품과 어항' />
                         </div>
                         <div>
                             <h1>
@@ -75,7 +75,7 @@ const Company = () => {
                         <div>
                             <h2 >Corporate Identity</h2>
                             <div className='bi1'>
-                                <img src={logo4} alt='Logo' />
+                                <img src={logo4} alt='맑지(MALG) 로고' />
                             </div>
                         </div>
                         <div>
@@ -83,15 +83,15 @@ const Company = () => {
                                 <h2>Color</h2>
                                 <div>
                                     <div>
-                                        <img src={logo1} alt='Logo' />
+                                        <img src={logo1} alt='맑지 브랜드 컬러' />
                                         <p>Brand Color</p>
                                     </div>
                                     <div>
-                                        <img src={logo2} alt='Logo' />
+                                        <img src={logo2} alt='맑지 화이트 컬러' />
                                         <p>White</p>
                                     </div>
                                     <div>
-                                        <img src={logo3} alt='Logo' />
+                                        <img src={logo3} alt='맑지 블랙 컬러' />
                                         <p>Black</p>
                                     </div>
                                 </div>

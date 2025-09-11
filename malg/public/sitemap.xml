@@ -15,5 +15,8 @@
     <lastmod>2023-10-27</lastmod>
     <priority>0.80</priority>
   </url>
-  <!-- 다른 주요 정적 페이지들을 추가합니다. -->
+  <!-- 
+    Q&A, 공지사항 등 동적으로 생성되는 페이지들은 빌드 시점에 sitemap.xml을 자동으로 생성하는 라이브러리(예: vite-plugin-sitemap)를
+    사용하여 추가하는 것을 권장합니다.
+  -->
 </urlset>

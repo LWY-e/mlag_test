@@ -7,6 +7,7 @@ import black2 from '@assets/product/black2.png';
 import black3 from '@assets/product/black3.png';
 import home1 from '@assets/image/main1.png';
 
+import { Link } from 'react-router-dom';
 import { useInView } from 'react-intersection-observer';
 import useImagePreloader from '../hooks/useImagePreloader';
 import SEO from '../components/SEO';
@@ -35,9 +36,9 @@ const Home = () => {
         <SEO
             title="사람과 물고기 모두가 편안한 물생활"
             description="맑지(MALG)는 관상어와 사람 모두가 편안함을 느낄 수 있는 물생활을 위한 브랜드입니다. 새로운 시선의 리파리움 여과기를 만나보세요."
-            ogImage={home1} canonicalUrl={''} />
+            ogImage={home1} canonicalUrl={'http://eco-malg.kr/'} />
         <section>
-            <img src={home1} alt="Product" className={`home1_img ${inView1 ? 'fade-in-up' : ''}`} />
+            <img src={home1} alt="맑지 리파리움 여과기가 설치된 어항" className={`home1_img ${inView1 ? 'fade-in-up' : ''}`} />
             <div className='container'>
                 <div ref={ref1} className={`home1 home ${inView1 ? 'fade-in-up' : ''}`}>
                     <h1>Bring comfort to both fish and people</h1>
@@ -69,7 +70,7 @@ const Home = () => {
                                     <p>화이트 컬러와 블랙 컬러 두 가지 컬러로 깔끔하고 깨끗한 디자인</p>
                                 </li>
                             </ul>
-                            <button className='home2_button'><a href='/product'><p>더 알아보기</p></a></button>
+                            <button className='home2_button'><Link to="/product" ><p>더 알아보기</p></Link></button>
                         </div>
                         <div>
                             <ImageSlider images={sliderImages} />
@@ -94,7 +95,7 @@ const Home = () => {
                 <div ref={ref4} className={`home4 home ${inView4 ? 'fade-in-up' : ''}`}>
                     <h1>Connect With Us</h1>
                     <h4>Schedule a quick call to learn how Area can turn your regional data into a powerful advantage.</h4>
-                    <button><a href='/contact'><p>Learn More</p></a></button>
+                    <button className='home_button'><Link to="/contact" ><p>Learn More</p></Link></button>
                 </div>
             </div>
         </section>

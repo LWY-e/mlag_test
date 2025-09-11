@@ -47,12 +47,13 @@ const Product = () => {
   const [author, setAuthor] = useState('');
   const [qna, setQna] = useState<QnaItem[]>([]);
   const navigate = useNavigate();
+  const baseUrl = "http://eco-malg.kr";
 
   const productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
     "name": "리파리움 여과기 CW-1905T",
-    "image": [ white1, black1 ],
+    "image": [ `${baseUrl}${white1}`, `${baseUrl}${black1}` ],
     "description": "수경식물 식재 공간과 여과 기능이 통합된 어항용 수질 정화장치입니다. 작은 수조에 적합한 컴팩트한 사이즈로 디자인되어, 어항 내부 공간을 깔끔하게 연출할 수 있으며 시야를 방해하지 않습니다.",
     "sku": "CW-1905T",
     "brand": {
@@ -207,12 +208,12 @@ const Product = () => {
             <div>
               <img
                 src={black_com}
-                alt="Components"
+                alt="리파리움 여과기 블랙 색상 구성품"
                 width='300px'
               />
               <img
                 src={white_com}
-                alt="Components"
+                alt="리파리움 여과기 화이트 색상 구성품"
                 width='300px'
               />
             </div>
@@ -229,13 +230,13 @@ const Product = () => {
       title="리파리움 여과기 CW-1905T"
       description="수경재배와 여과 기능이 통합된 맑지(MALG)의 리파리움 여과기. 컴팩트한 디자인, UV 살균, 디지털 온도계 기능으로 최적의 수조 환경을 만듭니다."
       ogImage={white2}
-      schema={productSchema} canonicalUrl={''}    />
+      schema={productSchema} canonicalUrl={`${baseUrl}/product`}    />
     <div className='container product'>
       <div className='product_top'>
         <div className='product_top_left'>
           <img
             src={selectedProductImage}
-            alt="Product"
+            alt="맑지 리파리움 여과기"
           />
           <div className='product_color'>
             <div className='white' onClick={() => setSelectedProductImage(white2)}>

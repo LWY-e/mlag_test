@@ -94,7 +94,7 @@ const NoticeDetail = () => {
             <SEO
                 title={`${notice.title} - 공지사항`}
                 description={`맑지(MALG)의 공지사항: ${notice.title}. 자세한 내용을 확인해보세요.`}
-                ogImage={notice.image_path} canonicalUrl={''}            />
+                ogImage={notice.image_path} canonicalUrl={`http://eco-malg.kr/notice/${id}`}            />
             <div className="content_box">
                 <div className="detail-header">
                     <h1 className="detail-title">{notice.title}</h1>

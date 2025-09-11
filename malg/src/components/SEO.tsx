@@ -20,7 +20,9 @@ const SEO = ({ title, description, canonicalUrl, keywords, ogImage, schema }: SE
   // 환경 변수 등을 사용하여 유연하게 관리하는 것을 권장합니다.
   const baseUrl = "http://eco-malg.kr"; 
 
-  const finalOgImage = `${baseUrl}${ogImage || '/default-og-image.png'}`;
+  const finalOgImage = ogImage && ogImage.startsWith('http')
+    ? ogImage
+    : `${baseUrl}${ogImage || '/default-og-image.png'}`;
 
   return (
     // HelmetProvider가 앱의 최상단에 적용되어 있는지 확인하세요.
