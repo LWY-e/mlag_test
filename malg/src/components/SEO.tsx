@@ -53,6 +53,10 @@ const SEO = ({ title, description, canonicalUrl, keywords, ogImage, schema }: SE
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={finalOgImage} />
 
+      {/* Google Search Console 인증 */}
+      <meta name="google-site-verification" content="9SEvoYRM-4VgepwkNvkegaZdvDO6DEEaFjVgHUUog7s" />
+
+
       {/* JSON-LD Structured Data */}
       {schema && <script type="application/ld+json">{JSON.stringify(schema)}</script>}
     </Helmet>

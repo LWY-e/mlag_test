@@ -31,7 +31,6 @@ const Home = () => {
 
     const youtubeEmbedUrl = getYouTubeEmbedUrl('https://www.youtube.com/watch?v=ES-38DmUoJU');
 
-
     return <>
         <SEO
             title="사람과 물고기 모두가 편안한 물생활"
