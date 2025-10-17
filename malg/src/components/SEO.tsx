@@ -16,9 +16,9 @@ const SEO = ({ title, description, canonicalUrl, keywords, ogImage, schema }: SE
   const fullTitle = `${title} | ${siteName}`;
   // 키워드 메타 태그는 이제 검색엔진에서 거의 사용되지 않지만, 명시적으로 포함할 수 있습니다.
   const defaultKeywords = "맑지, malg, 리파리움 여과기, 물생활, 관상어, 수경재배, 어항 여과기";
-  
+
   // 환경 변수 등을 사용하여 유연하게 관리하는 것을 권장합니다.
-  const baseUrl = "http://eco-malg.kr"; 
+  const baseUrl = "http://eco-malg.kr";
 
   const finalOgImage = ogImage && ogImage.startsWith('http')
     ? ogImage
@@ -32,7 +32,7 @@ const SEO = ({ title, description, canonicalUrl, keywords, ogImage, schema }: SE
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
       <meta name="keywords" content={`${keywords ? keywords + ', ' : ''}${defaultKeywords}`} />
-      
+
       {/* 검색엔진 크롤링 제어 */}
       <meta name="robots" content="index, follow" />
 
@@ -56,6 +56,8 @@ const SEO = ({ title, description, canonicalUrl, keywords, ogImage, schema }: SE
       {/* Google Search Console 인증 */}
       <meta name="google-site-verification" content="9SEvoYRM-4VgepwkNvkegaZdvDO6DEEaFjVgHUUog7s" />
 
+      {/* NAVER Search Console 인증 */}
+      <meta name="naver-site-verification" content="187bb7ed55b23c960784091bf09293dd71bb407f" />
 
       {/* JSON-LD Structured Data */}
       {schema && <script type="application/ld+json">{JSON.stringify(schema)}</script>}
