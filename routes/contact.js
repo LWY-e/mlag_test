@@ -14,13 +14,13 @@ router.post('/', async (req, res) => {
   const transporter = nodemailer.createTransport({
     service: 'naver',
     auth: {
-      user: "dipblu0808@naver.com", // .env에 저장
-      pass: "PHCTDE7U1JFC"
+      user: "zxcv3075@naver.com", // .env에 저장
+      pass: "RLE765RH5H4D"
     }
   });
 
   const mailOptions = {
-    from: 'dipblu0808@naver.com',
+    from: 'zxcv3075@naver.com',
     to: 'malg-official@naver.com', // 수신자
     subject: `${email}에서 온 MALG 문의 내용입니다.`,
     text: `
