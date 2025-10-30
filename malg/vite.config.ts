@@ -12,7 +12,4 @@ export default defineConfig({
       '@css': path.resolve(__dirname, 'src/css'),
     },
   },
-  build: {
-    outDir : 'malg/dist',
-  },
 });

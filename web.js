@@ -1,22 +1,16 @@
-import express from 'express';
-import cors from 'cors';
-import pool from './db.js'; // 로컬 파일은 확장자(.js)를 붙이는 것이 권장됩니다.
-import path from 'path';
-
-import { fileURLToPath } from 'url'; // url 모듈에서 fileURLToPath 함수 가져오기
-import { dirname } from 'path'; // path 모듈에서 dirname 함수 가져오기
-
-import noticeRoutes from './routes/notice.js'; 
-import contactRouter from './routes/contact.js'; 
-import faqRouter from './routes/faq.js'; 
-import selfRouter from './routes/self.js'; 
-import qnaRouter from './routes/qna.js';
-
-const __filename = fileURLToPath(import.meta.url); // 현재 파일의 전체 경로
-const __dirname = dirname(__filename); // 현재 파일이 속한 디렉토리 경로
+const express = require('express');
+const cors = require('cors');
+const pool = require('./db');
+const path = require('path'); // path 모듈 추가
 
 const app = express();
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 8001;
+
+const noticeRoutes = require('./routes/notice');
+const contactRouter = require('./routes/contact');
+const faqRouter = require('./routes/faq');
+const selfRouter = require('./routes/self');
+const qnaRouter = require('./routes/qna');
 
 // 미들웨어
 app.use(cors());

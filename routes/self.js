@@ -1,6 +1,6 @@
-import express from 'express';
+const express = require('express');
 const router = express.Router();
-import pool from '../db.js';
+const connection = require('../db');
 
 router.post('/create', (req, res) => {
     const { title, content, category } = req.body;
@@ -14,7 +14,7 @@ router.post('/create', (req, res) => {
         VALUES (?, ?, ?)
     `;
 
-    pool.query(query, [title, content, category], (err, results) => {
+    connection.query(query, [title, content, category], (err, results) => {
         if (err) {
             console.error('관리팁 등록 오류:', err);
             return res.status(500).json({ error: '서버 오류' });
@@ -30,7 +30,7 @@ router.get('/list', (req, res) => {
         FROM malg_self
     `;
 
-    pool.query(query, (err, results) => {
+    connection.query(query, (err, results) => {
         if (err) {
             console.error('관리팁 조회 오류:', err);
             return res.status(500).json({ error: '서버 오류' });
@@ -44,7 +44,7 @@ router.delete('/delete/:id', (req, res) => {
     const { id } = req.params;
 
     const query = `DELETE FROM malg_self WHERE id = ?`;
-    pool.query(query, [id], (err, results) => {
+    connection.query(query, [id], (err, results) => {
         if (err) {
             console.error('관리팁 삭제 오류:', err);
             return res.status(500).json({ error: '서버 오류' });
@@ -63,7 +63,7 @@ router.get('/:id', (req, res) => {
         WHERE id = ?
     `;
 
-    pool.query(query, [id], (err, results) => {
+    connection.query(query, [id], (err, results) => {
         if (err) {
             console.error('사용팁 상세 조회 오류:', err);
             return res.status(500).json({ error: '서버 오류' });
@@ -87,7 +87,7 @@ router.put('/update/:id', (req, res) => {
     WHERE id = ?
   `;
 
-    pool.query(sql, [title, content, id], (err, result) => {
+    connection.query(sql, [title, content, id], (err, result) => {
         if (err) {
             console.error('사용팁 수정 오류:', err);
             return res.status(500).json({ error: '서버 오류' });
@@ -98,4 +98,4 @@ router.put('/update/:id', (req, res) => {
 });
 
 
-export default router;
+module.exports = router;

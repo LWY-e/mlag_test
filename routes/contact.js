@@ -1,7 +1,6 @@
-import express from 'express';
+const express = require('express');
 const router = express.Router();
-import nodemailer from 'nodemailer';
-import 'dotenv/config';
+const nodemailer = require('nodemailer');
 
 // 문의사항 이메일 전송 라우트
 router.post('/', async (req, res) => {
@@ -15,13 +14,13 @@ router.post('/', async (req, res) => {
   const transporter = nodemailer.createTransport({
     service: 'naver',
     auth: {
-      user: process.env.EMAIL_USER, // .env에서 가져오기
-      pass: process.env.EMAIL_PASS
+      user: "dipblu0808@naver.com", // .env에 저장
+      pass: "PHCTDE7U1JFC"
     }
   });
 
   const mailOptions = {
-    from: process.env.EMAIL_USER,
+    from: 'dipblu0808@naver.com',
     to: 'malg-official@naver.com', // 수신자
     subject: `${email}에서 온 MALG 문의 내용입니다.`,
     text: `
@@ -43,4 +42,4 @@ router.post('/', async (req, res) => {
   });
 });
 
-export default router;
+module.exports = router;
