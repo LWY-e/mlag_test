@@ -1,6 +1,6 @@
-const express = require('express');
+import express from 'express';
 const router = express.Router();
-const connection = require('../db');
+import pool from '../db.js';
 
 router.post('/create', (req, res) => {
     const { question, answer, category } = req.body;
@@ -14,7 +14,7 @@ router.post('/create', (req, res) => {
         VALUES (?, ?, ?)
     `;
 
-    connection.query(query, [question, answer, category], (err, results) => {
+    pool.query(query, [question, answer, category], (err, results) => {
         if (err) {
             console.error('FAQ 등록 오류:', err);
             return res.status(500).json({ error: '서버 오류' });
@@ -27,7 +27,7 @@ router.post('/create', (req, res) => {
 router.get('/list', (req, res) => {
     const sql = 'SELECT * FROM malg_faq ORDER BY id DESC';
  
-    connection.query(sql, (err, results) => {
+    pool.query(sql, (err, results) => {
         if (err) {
             console.error('faq 조회 오류:', err);
             return res.status(500).json({ error: 'FAQ 목록을 불러오는 데 실패했습니다.' });
@@ -40,7 +40,7 @@ router.delete('/delete/:id', (req, res) => {
     const { id } = req.params;
 
     const query = `DELETE FROM malg_faq WHERE id = ?`;
-    connection.query(query, [id], (err, results) => {
+    pool.query(query, [id], (err, results) => {
         if (err) {
             console.error('FAQ 삭제 오류:', err);
             return res.status(500).json({ error: '서버 오류' });
@@ -60,7 +60,7 @@ router.put('/update/:id', (req, res) => {
     WHERE id = ?
   `;
 
-    connection.query(sql, [question, answer, id], (err, result) => {
+    pool.query(sql, [question, answer, id], (err, result) => {
         if (err) {
             console.error('공지사항 수정 오류:', err);
             return res.status(500).json({ error: '서버 오류' });
@@ -70,4 +70,4 @@ router.put('/update/:id', (req, res) => {
     });
 });
 
-module.exports = router;
+export default router;

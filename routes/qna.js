@@ -1,7 +1,6 @@
-// routes/qna.js
-const express = require('express');
+import express from 'express';
 const router = express.Router();
-const connection = require('../db'); // DB 연결
+import pool from '../db.js'; // DB 연결
 
 // POST / (즉, /api/qnas 에서 사용됨)
 router.post('/create', (req, res) => {
@@ -16,7 +15,7 @@ router.post('/create', (req, res) => {
         VALUES (?, ?, ?, NOW())
     `;
 
-    connection.query(query, [title, content, author], (err, results) => {
+    pool.query(query, [title, content, author], (err, results) => {
         if (err) {
             console.error('QNA 등록 오류:', err);
             return res.status(500).json({ error: '서버 오류' });
@@ -34,7 +33,7 @@ router.get('/list', (req, res) => {
         ORDER BY created_at DESC
     `;
 
-    connection.query(query, (err, results) => {
+    pool.query(query, (err, results) => {
         if (err) {
             console.error('공지사항 조회 오류:', err);
             return res.status(500).json({ error: '서버 오류' });
@@ -54,7 +53,7 @@ router.get('/:id', (req, res) => {
         WHERE id = ?
     `;
 
-    connection.query(query, [id], (err, results) => {
+    pool.query(query, [id], (err, results) => {
         if (err) {
             console.error('공지사항 상세 조회 오류:', err);
             return res.status(500).json({ error: '서버 오류' });
@@ -72,7 +71,7 @@ router.delete('/delete/:id', (req, res) => {
     const { id } = req.params;
 
     const query = `DELETE FROM malg_qna WHERE id = ?`;
-    connection.query(query, [id], (err, results) => {
+    pool.query(query, [id], (err, results) => {
         if (err) {
             console.error('공지사항 삭제 오류:', err);
             return res.status(500).json({ error: '서버 오류' });
@@ -92,7 +91,7 @@ router.put('/update/:id', (req, res) => {
     WHERE id = ?
   `;
 
-    connection.query(sql, [answer, answer_at, id], (err, result) => {
+    pool.query(sql, [answer, answer_at, id], (err, result) => {
         if (err) {
             console.error('공지사항 수정 오류:', err);
             return res.status(500).json({ error: '서버 오류' });
@@ -102,4 +101,4 @@ router.put('/update/:id', (req, res) => {
     });
 });
 
-module.exports = router;
+export default router;

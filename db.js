@@ -18,7 +18,7 @@ const pool = mysql.createPool({
 });
 
 // 주기적인 Ping 로직 (Keepalive)
-const PING_INTERVAL = 3600000; // 1시간 (밀리초)
+const PING_INTERVAL = 30000; // 30초 (밀리초)
 
 setInterval(() => {
     pool.getConnection((err, connection) => {

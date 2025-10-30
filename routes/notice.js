@@ -1,9 +1,14 @@
-const express = require('express');
+import express from 'express';
 const router = express.Router();
-const db = require('../db');
-const multer = require('multer');
-const path = require('path');
-const fs = require('fs');
+import pool from '../db.js';
+import multer from 'multer';
+import path from 'path';
+import fs from 'fs';
+import { fileURLToPath } from 'url';
+import { dirname } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 // 업로드 디렉토리 생성
 const uploadDir = path.join(__dirname, '..', 'malg', 'public', 'notice');
@@ -34,7 +39,7 @@ router.post('/upload', upload.single('image'), (req, res) => {
 // 공지사항 목록 조회
 router.get('/list', (req, res) => {
     const query = 'SELECT * FROM malg_notice ORDER BY created_at DESC';
-    db.query(query, (err, results) => {
+    pool.query(query, (err, results) => {
         if (err) {
             console.error('공지사항 조회 실패:', err);
             return res.status(500).send('서버 오류');
@@ -47,7 +52,7 @@ router.get('/list', (req, res) => {
 router.get('/:id', (req, res) => {
     const { id } = req.params;
     const query = 'SELECT * FROM malg_notice WHERE id = ?';
-    db.query(query, [id], (err, results) => {
+    pool.query(query, [id], (err, results) => {
         if (err) {
             console.error('공지사항 상세 조회 실패:', err);
             return res.status(500).send('서버 오류');
@@ -63,7 +68,7 @@ router.get('/:id', (req, res) => {
 router.post('/create', (req, res) => {
     const { title, content, image_path } = req.body;
     const query = 'INSERT INTO malg_notice (title, content, image_path) VALUES (?, ?, ?)';
-    db.query(query, [title, content, image_path], (err, result) => {
+    pool.query(query, [title, content, image_path], (err, result) => {
         if (err) {
             console.error('공지사항 생성 실패:', err);
             return res.status(500).send('서버 오류');
@@ -79,7 +84,7 @@ router.put('/update/:id', (req, res) => {
 
     // 1. 기존 이미지 경로 조회
     const getImagePathQuery = 'SELECT image_path FROM malg_notice WHERE id = ?';
-    db.query(getImagePathQuery, [id], (err, results) => {
+    pool.query(getImagePathQuery, [id], (err, results) => {
         if (err) {
             console.error('기존 이미지 경로 조회 실패:', err);
             return res.status(500).send('서버 오류');
@@ -110,7 +115,7 @@ router.put('/update/:id', (req, res) => {
             SET title = ?, content = ?, image_path = ?
             WHERE id = ?
         `;
-        db.query(updateQuery, [title, content, image_path, id], (err, result) => {
+        pool.query(updateQuery, [title, content, image_path, id], (err, result) => {
             if (err) {
                 console.error('공지사항 수정 오류:', err);
                 return res.status(500).json({ error: '서버 오류' });
@@ -127,7 +132,7 @@ router.delete('/delete/:id', (req, res) => {
 
     // 먼저 이미지 경로를 가져옵니다.
     const getImagePathQuery = 'SELECT image_path FROM malg_notice WHERE id = ?';
-    db.query(getImagePathQuery, [id], (err, results) => {
+    pool.query(getImagePathQuery, [id], (err, results) => {
         if (err) {
             console.error('이미지 경로 조회 실패:', err);
             return res.status(500).send('서버 오류');
@@ -150,7 +155,7 @@ router.delete('/delete/:id', (req, res) => {
 
         // 공지사항 삭제
         const deleteQuery = 'DELETE FROM malg_notice WHERE id = ?';
-        db.query(deleteQuery, [id], (err, result) => {
+        pool.query(deleteQuery, [id], (err, result) => {
             if (err) {
                 console.error('공지사항 삭제 실패:', err);
                 return res.status(500).send('서버 오류');
@@ -163,4 +168,4 @@ router.delete('/delete/:id', (req, res) => {
     });
 });
 
-module.exports = router;
+export default router;
