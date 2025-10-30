@@ -16,7 +16,7 @@ const __filename = fileURLToPath(import.meta.url); // 현재 파일의 전체 �
 const __dirname = dirname(__filename); // 현재 파일이 속한 디렉토리 경로
 
 const app = express();
-const PORT = process.env.PORT || 8001;
+const PORT = process.env.PORT;
 
 // 미들웨어
 app.use(cors());
