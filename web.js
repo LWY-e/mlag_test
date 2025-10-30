@@ -1,4 +1,4 @@
-const express = require('express');
+import express from 'express';
 const cors = require('cors');
 const pool = require('./db');
 const path = require('path'); // path 모듈 추가
