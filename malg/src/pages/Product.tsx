@@ -37,8 +37,19 @@ interface QnaItem {
 }
 
 
+// 제품 상세 이미지 동적 로드 (assets/image/product_detail/*.{png,gif})
+const detailImageModules = import.meta.glob('../assets/image/product_detail/*.{png,jpg,jpeg,gif}', { eager: true });
+const detailImages = Object.keys(detailImageModules)
+  .sort((a, b) => {
+    const aNum = parseInt(a.split('/').pop()?.split('.')[0] || '0');
+    const bNum = parseInt(b.split('/').pop()?.split('.')[0] || '0');
+    return aNum - bNum;
+  })
+  .map(key => (detailImageModules[key] as any).default);
+
+
 const Product = () => {
-  useImagePreloader([product_sub, black_com, white_com, img1, img2, img4, img5, img6, img7, img8, img9]);
+  useImagePreloader([product_sub, black_com, white_com, img1, img2, img4, img5, img6, img7, img8, img9, ...detailImages]);
   const [activeTab, setActiveTab] = useState('productInfo'); // Default active tab
   const [selectedProductImage, setSelectedProductImage] = useState(white2); // Default to white2
   const [showForm, setShowForm] = useState(false);
@@ -46,6 +57,7 @@ const Product = () => {
   const [content, setContent] = useState('');
   const [author, setAuthor] = useState('');
   const [qna, setQna] = useState<QnaItem[]>([]);
+  const [isExpanded, setIsExpanded] = useState(false);
   const navigate = useNavigate();
   const baseUrl = "http://eco-malg.kr";
 
@@ -53,7 +65,7 @@ const Product = () => {
     "@context": "https://schema.org",
     "@type": "Product",
     "name": "리파리움 여과기 CW-1905T",
-    "image": [ `${baseUrl}${white1}`, `${baseUrl}${black1}` ],
+    "image": [`${baseUrl}${white1}`, `${baseUrl}${black1}`],
     "description": "수경식물 식재 공간과 여과 기능이 통합된 어항용 수질 정화장치입니다. 작은 수조에 적합한 컴팩트한 사이즈로 디자인되어, 어항 내부 공간을 깔끔하게 연출할 수 있으며 시야를 방해하지 않습니다.",
     "sku": "CW-1905T",
     "brand": {
@@ -124,6 +136,33 @@ const Product = () => {
               <h3>제조국</h3>
               <h4>대한민국</h4>
             </div>
+
+            {/* 제품 상세 이미지 세로 나열 - 펼치기/접기 기능 추가 */}
+            <div className={`product_detail_images_wrapper ${isExpanded ? 'expanded' : ''}`}>
+              <div className="product_detail_images_vertical">
+                {detailImages.map((src, index) => (
+                  <img key={index} src={src} alt={`Product Detail ${index + 1}`} />
+                ))}
+              </div>
+              {!isExpanded && (
+                <div className="expand_overlay">
+                  <button className="expand_btn" onClick={() => setIsExpanded(true)}>
+                    상세정보 펼쳐보기 ∨
+                  </button>
+                </div>
+              )}
+            </div>
+            {isExpanded && (
+              <div className="collapse_container">
+                <button className="collapse_btn" onClick={() => {
+                  setIsExpanded(false);
+                  const element = document.querySelector('.product_tabs');
+                  element?.scrollIntoView({ behavior: 'smooth' });
+                }}>
+                  상세정보 접기 ∧
+                </button>
+              </div>
+            )}
           </div>
         );
       case 'detailInfo':
@@ -230,7 +269,7 @@ const Product = () => {
       title="리파리움 여과기 CW-1905T"
       description="수경재배와 여과 기능이 통합된 맑지(MALG)의 리파리움 여과기. 컴팩트한 디자인, UV 살균, 디지털 온도계 기능으로 최적의 수조 환경을 만듭니다."
       ogImage={white2}
-      schema={productSchema} canonicalUrl={`${baseUrl}/product`}    />
+      schema={productSchema} canonicalUrl={`${baseUrl}/product`} />
     <div className='container product'>
       <div className='product_top'>
         <div className='product_top_left'>

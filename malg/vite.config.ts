@@ -12,4 +12,8 @@ export default defineConfig({
       '@css': path.resolve(__dirname, 'src/css'),
     },
   },
+  build: {
+    assetsInlineLimit: 0, // 이미지 인라이닝 방지 (용량이 크기 때문)
+    chunkSizeWarningLimit: 2000,
+  },
 });
