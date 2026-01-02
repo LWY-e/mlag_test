@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react-swc';
-import path from 'path'; // ✅ 추가
+import react from '@vitejs/plugin-react';
+import path from 'path';
 
 export default defineConfig({
   plugins: [react()],
@@ -12,8 +12,18 @@ export default defineConfig({
       '@css': path.resolve(__dirname, 'src/css'),
     },
   },
+  server: {
+    proxy: {
+      // API 요청들을 백엔드 서버(8001)로 전달
+      '/qna': 'http://localhost:8001',
+      '/notice': 'http://localhost:8001',
+      '/faq': 'http://localhost:8001',
+      '/self': 'http://localhost:8001',
+      '/contact': 'http://localhost:8001',
+    }
+  },
   build: {
-    assetsInlineLimit: 0, // 이미지 인라이닝 방지 (용량이 크기 때문)
+    assetsInlineLimit: 0,
     chunkSizeWarningLimit: 2000,
   },
 });

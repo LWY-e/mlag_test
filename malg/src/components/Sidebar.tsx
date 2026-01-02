@@ -8,10 +8,10 @@ const Sidebar = () => {
     <div className="sidebar-container">
       <ul className="sidebar-menu">
         <h3>제품 사용 지원</h3>
-        <li className={location.pathname === '/faq' ? 'active' : ''}>
+        <li className={location.pathname.startsWith('/faq') ? 'active' : ''}>
           <h4><Link to="/faq">자주 묻는 질문</Link></h4>
         </li>
-        <li className={location.pathname === '/self' ? 'active' : ''}>
+        <li className={location.pathname.startsWith('/self') ? 'active' : ''}>
           <h4><Link to="/self">스스로 관리팁</Link></h4>
         </li>
         <li>
@@ -30,7 +30,7 @@ const Sidebar = () => {
       <ul className="sidebar-menu">
         <h3>문의 지원</h3>
         <h4>
-          <li className={location.pathname === '/contact' ? 'active' : ''}>
+          <li className={location.pathname.startsWith('/contact') ? 'active' : ''}>
             <Link to="/contact">1:1 문의하기</Link>
           </li>
         </h4>

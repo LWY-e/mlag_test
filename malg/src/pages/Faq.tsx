@@ -29,7 +29,7 @@ const Faq = () => {
   return (
     <section>
       <Sidebar />
-      <div className="container"> 
+      <div className="container">
         <div>
           <h1 style={{ padding: '3rem 1rem' }}>FAQ</h1>
           <div className="faq-tabs">

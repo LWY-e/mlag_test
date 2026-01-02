@@ -12,7 +12,7 @@ interface Qna {
     answer_at: string;
 }
 
-const NoticeDetail = () => {
+const QnaDetail = () => {
     const [qna, setQna] = useState<Qna | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
@@ -20,7 +20,7 @@ const NoticeDetail = () => {
     const { id } = useParams();
 
     useEffect(() => {
-        const fetchNotice = async () => {
+        const fetchQna = async () => {
             if (!id) return;
 
             setIsLoading(true);
@@ -29,15 +29,39 @@ const NoticeDetail = () => {
                 setQna(response.data);
                 setError('');
             } catch (err) {
-                setError('공지사항을 불러오는데 실패했습니다.');
+                setError('Q&A 내용을 불러오는데 실패했습니다.');
                 setQna(null);
             } finally {
                 setIsLoading(false);
             }
         };
 
-        fetchNotice();
+        fetchQna();
     }, [id]);
+
+    const handleDelete = async () => {
+        const password = window.prompt('비밀번호 4자리를 입력해주세요.');
+
+        if (password === null) return; // 취소 클릭 시
+
+        if (password.length !== 4) {
+            alert('비밀번호 4자리를 정확히 입력해주세요.');
+            return;
+        }
+
+        try {
+            await axios.post(`/qna/delete/${id}`, { password });
+            alert('질문이 삭제되었습니다.');
+            navigate('/product', { state: { activeTab: 'qa', scrollToQa: true } });
+        } catch (err: any) {
+            console.error('삭제 실패:', err);
+            if (err.response && err.response.status === 401) {
+                alert('비밀번호가 일치하지 않습니다.');
+            } else {
+                alert('질문 삭제에 실패했습니다.');
+            }
+        }
+    };
 
     if (!id) {
         return (
@@ -46,7 +70,7 @@ const NoticeDetail = () => {
                     <p style={{ color: '#fa5252' }}>잘못된 접근입니다.</p>
                     <button
                         className="admin-button"
-                        onClick={() => navigate(-1)}
+                        onClick={() => navigate('/product', { state: { activeTab: 'qa', scrollToQa: true } })}
                     >
                         목록으로
                     </button>
@@ -78,10 +102,10 @@ const NoticeDetail = () => {
         return (
             <div className="admin-container">
                 <div className="content_box">
-                    <p style={{ color: '#fa5252' }}>{error || '공지사항을 찾을 수 없습니다.'}</p>
+                    <p style={{ color: '#fa5252' }}>{error || 'Q&A를 찾을 수 없습니다.'}</p>
                     <button
                         className="admin-button"
-                        onClick={() => navigate(-1)}
+                        onClick={() => navigate('/product', { state: { activeTab: 'qa', scrollToQa: true } })}
                     >
                         목록으로
                     </button>
@@ -96,7 +120,7 @@ const NoticeDetail = () => {
                 <div className="detail-header">
                     <h1 className="detail-title">{qna.title}</h1>
                     <p className="detail-date">
-                        {new Date(qna.created_at).toLocaleDateString()}
+                        {qna.author} | {new Date(qna.created_at).toLocaleDateString()}
                     </p>
                 </div>
 
@@ -122,15 +146,18 @@ const NoticeDetail = () => {
                     </div>
                 }
 
-
-
-
-                <div style={{ marginTop: '2rem' }}>
+                <div style={{ marginTop: '2rem', display: 'flex', gap: '10px' }}>
                     <button
                         className="admin-button"
-                        onClick={() => navigate(-1)}
+                        onClick={() => navigate('/product', { state: { activeTab: 'qa', scrollToQa: true } })}
                     >
                         목록으로
+                    </button>
+                    <button
+                        className="admin-button delete"
+                        onClick={handleDelete}
+                    >
+                        삭제하기
                     </button>
                 </div>
             </div>
@@ -138,4 +165,4 @@ const NoticeDetail = () => {
     );
 };
 
-export default NoticeDetail;
+export default QnaDetail;

@@ -5,7 +5,7 @@ const Footer = () => {
     return (
         <footer className='footer'>
             <div>
-                <h4>Ecopeace © 2025</h4>
+                <h4>Ecopeace © 2026</h4>
                 <h4>개인정보처리방침</h4>
                 <h4>법적 고지</h4>
                 <h4>문의하기</h4>

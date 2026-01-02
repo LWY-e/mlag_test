@@ -1,12 +1,82 @@
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Thin.woff2') format('woff2');
+    font-weight: 100;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraLight.woff2') format('woff2');
+    font-weight: 200;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Light.woff2') format('woff2');
+    font-weight: 300;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraBold.woff2') format('woff2');
+    font-weight: 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Black.woff2') format('woff2');
+    font-weight: 900;
+    font-display: swap;
+}
+
 .home {
-    min-height: 400px;
     display: flex;
     justify-content: center;
-    font-family: 'Noto Sans';
+    font-family: 'Pretendard', 'Noto Sans';
     opacity: 0;
     transform: translateY(20px);
     transition: opacity 0.5s ease-out, transform 0.5s ease-out;
     padding: 100px 0;
+    z-index: 1;
+}
+
+section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .fade-in-up {
@@ -14,249 +84,328 @@
     transform: translateY(0);
 }
 
-.home button {
-    border-radius: 20px;
-}
-
 .home h2 {
-    font-size: 36px;
+    font-size: clamp(24px, 4vw, 36px);
     font-weight: 500;
-    font-family: 'Pretendard';
 }
 
-.home1 {
+/* 상단 메인 배너 스타일 - 완벽한 비례 스케일링 */
+.home_top {
+    width: 100%;
+    aspect-ratio: 1920 / 700;
+    height: auto;
+    /* 고정 높이 제거 */
+    background-size: cover;
+    background-position: center 55%;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 0;
+    /* 내부 패딩 제거하여 aspect-ratio 유지 */
+}
+
+.home_top_content {
+    /* padding-top 대신 상위 컨테이너 중앙 정렬 상태에서 미세 조정 */
+    width: 57%;
+    max-width: 1400px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    width: 100%;
+    align-items: flex-start;
+    text-align: left;
+    margin-top: 5%;
+    /* vw에 비례한 상단 여백 */
 }
 
-
-.home1 h1 {
-    font-size: 63px;
-    font-family: 'Crimson Text';
-    line-height: 0.8;
-}
-
-.home1_img {
-    width: 80%;
-    height: 60vh;
-    margin-top: 0rem;
-    position: absolute;
-    object-fit: cover;
-    top: 40vh;
-}
-
-.home2_img {
-    background-color: transparent;
-    width: 80%;
-    height: 60vh;
-}
-
-.home2 h1 {
-    padding: 1rem 0 0 0;
-}
-
-.home2 h4 {
-    padding: 0.5rem 0 3rem 0;
-}
-
-.home2 h1 {
-    font-size: 63px;
-    font-family: 'Crimson Text';
-}
-
-.home2 h4 {
-    color: #495057;
+.home_top h1 {
+    font-size: clamp(20px, 1.82vw, 35px);
+    /* 1920px 기준 35px = 1.82vw */
+    color: #333;
+    margin: 0;
+    line-height: 1.2;
     font-weight: 400;
 }
 
-.home2 button a p {
-    font-weight: 500;
-    font-size: 14px;
+.home_top h2 {
+    font-size: clamp(12px, 0.885vw, 17px);
+    /* 1920px 기준 17px = 0.885vw */
+    font-weight: 600;
+    color: #333;
+    margin: 1vw 0 0 0;
+    line-height: 1.6;
 }
 
-.home2 p,
-.home2 strong {
-    font-size: 15px;
-    font-weight: 500;
+.slide_indicators {
+    position: absolute;
+    bottom: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0;
+    /* 간격 제거 */
 }
 
-.home2>div {
+.indicator {
+    width: 30px;
+    /* 고정 너비로 더 명확하게 */
+    height: 4px;
+    background-color: rgba(0, 0, 0, 0.2);
+    display: inline-block;
+    cursor: pointer;
+}
+
+.indicator.active {
+    background-color: #000;
+    /* 활성화 시 검정색 */
+}
+
+/* NEW ITEMS 그리드 스타일 */
+.home2 {
+    flex-direction: column;
+    align-items: center;
+}
+
+.new_items_container {
     width: 100%;
     display: flex;
-    justify-content: space-between;
-}
-
-.home2>div>div {
-    width: 49%;
-}
-
-.home2_ul {
     flex-direction: column;
 }
 
-.home2_ul>li {
+.new_items_header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.new_items_header h1 {
+    font-size: clamp(30px, 3.5vw, 40px);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.new_items_header h2 {
+    font-size: clamp(14px, 1.2vw, 16px);
+    font-weight: 400;
+    color: #888;
+}
+
+.new_items_grid {
     display: flex;
-    padding: 1.2rem 0;
-    border-top: 1px solid #d6dce2;
+    justify-content: space-between;
+    gap: 20px;
 }
 
-.home2_ul>li>strong {
-    padding-right: 1rem;
-    color: #495057;
+.new_item_card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
-.home2 button {
-    background-color: #DFECC6;
+.new_item_img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    background-color: #f8f9fa;
 }
 
-.home2 img {
-    background-color: #d6dce2;
-    border-radius: 30px;
+.new_item_img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-.home2_button {
-    padding: 10px 20px;
-    margin: 30px 0;
+.item_dots {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1.5px solid #e0e0e0;
+    background-color: #ffffff;
+    display: inline-block;
+    cursor: pointer;
+    /* 커서 모양 변경 */
+}
+
+.dot.active {
+    border-color: #e0e0e0;
+    background-color: #e0e0e0;
+}
+
+.new_item_info {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.new_item_info h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.new_item_info p {
+    font-size: 13px;
+    color: #888;
+}
+
+.buy_button {
+    width: fit-content;
+    background: transparent !important;
+    border: 2px solid #000 !important;
+    border-radius: 30px !important;
+    padding: 10px 25px !important;
+    transition: all 0.3s ease;
+}
+
+.buy_button a {
+    color: #000;
+    font-size: clamp(12px, 1vw, 14px);
+    font-weight: 700;
 }
 
 .home3 iframe {
-    height: 600px;
+    width: 100%;
+    height: clamp(300px, 40vw, 600px);
 }
 
+/* Connect 섹션 스타일 - 확실한 축소 비율 적용 */
 .home4 {
     flex-direction: column;
     align-items: center;
-    justify-content: space-evenly;
+    justify-content: center;
+    gap: 20px;
 }
 
 .home4 h1 {
-    font-size: 63px;
-    font-family: 'Crimson Text';
+    font-size: clamp(22px, 2.5vw, 35px);
+    /* 화면 너비에 따라 실시간 반응 */
+    font-weight: 400;
+    margin: 0;
 }
 
 .home4 h4 {
     color: #495057;
     font-weight: 400;
+    font-size: clamp(12px, 1.25vw, 18px);
+    /* 화면 너비에 따라 실시간 반응 */
+    margin: 0;
 }
 
 .home4 button {
     color: white;
-    background-color: #485C11;
-    margin: 20px;
-    padding: 10px 20px;
-
+    background-color: black;
+    padding: clamp(8px, 1vw, 12px) clamp(20px, 2vw, 30px);
+    border-radius: 30px !important;
 }
 
 .home4 button p {
     font-weight: 500;
-    font-size: 14px;
+    font-size: clamp(11px, 0.9vw, 14px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
 }
 
-/* Tablet */
+/* 하단 배너 스타일 - 완벽한 비례 스켈링 */
+.home_bottom {
+    width: 100%;
+    aspect-ratio: 1920 / 600;
+    height: auto;
+    /* 고정 높이 제거 */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 0;
+    /* 내부 패딩 제거 */
+}
 
+.home_bottom_content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5vw;
+    position: relative;
+    width: 100%;
+    right: 2%;
+}
+
+.home_bottom h1 {
+    font-size: clamp(22px, 1.98vw, 38px);
+    /* 1920px 기준 38px = 1.98vw */
+    color: #333;
+    margin: 0;
+    line-height: 1.2;
+    font-weight: 400;
+}
+
+.home_bottom h2 {
+    font-size: clamp(18px, 1.56vw, 30px);
+    /* 1920px 기준 30px = 1.56vw */
+    font-weight: 400;
+    color: #333;
+    margin: 0.5vw 0 1.5vw 0;
+}
+
+.brand_story_button {
+    background: transparent;
+    border: 1px solid #333;
+    padding: clamp(6px, 0.8vw, 10px) clamp(16px, 1.5vw, 24px);
+    border-radius: 0 !important;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.brand_story_button a {
+    color: #333;
+    font-weight: 600;
+    font-size: clamp(12px, 1vw, 16px);
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+/* 반응형 스타일 - 미디어 쿼리는 레이아웃 전환 용도로만 사용 */
 @media (max-width: 1200px) {
-    .home2>div {
-        flex-direction: column;
+    .home_top_content {
+        width: 80%;
     }
-
-    .home2>div>div {
-        width: 100%;
-    }
-
-    .home1 h1,
-    .home2 h1,
-    .home4 h1 {
-        font-size: 24px;
-    }
-
-    .home h2 {
-        font-size: 18px;
-    }
-
 }
 
 @media (max-width: 768px) {
-
     .home {
-        min-height: 300px;
-        padding: 40px 0;
+        padding: 50px 0;
     }
-
-    .home1_img1 {
-        height: 400px;
-    }
-
-    .home1_img2 {
-        height: 300px;
-        top: 360px;
-    }
-
-    .home2 p,
-    .home2 strong {
-        font-size: 12px;
-    }
-
-    .home3 iframe {
-        height: 400px;
-    }
-
-    .home1_img {
-        width: 80%;
-        height: 40vh;
-        margin-top: 4rem;
-        position: absolute;
-        object-fit: cover;
-        top: 20vh;
-    }
-
-    .home2_img {
-        background-color: transparent;
-        width: 80%;
-        height: 40vh;
-    }
-
 }
 
-/* Mobile */
-@media (max-width: 480px) {
-
-    .home1 h1,
-    .home2 h1,
-    .home4 h1 {
-        font-size: 16px;
+@media (max-width: 600px) {
+    .new_items_grid {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
     }
 
-    .home h2 {
-        font-size: 12px;
+    .new_item_card {
+        width: 100%;
+        max-width: 320px;
     }
 
-    .home1_img1 {
-        height: 300px;
+    .home_top,
+    .home_bottom {
+        aspect-ratio: auto;
+        min-height: 350px;
+        /* 모바일에서 이미지가 너무 납작해지는 것 방지 */
     }
-
-    .home1_img2 {
-        height: 250px;
-        top: 310px;
-    }
-
-    .home2_ul>li {
-        padding: 1rem 0;
-    }
-
-    .home2 p,
-    .home2 strong {
-        font-size: 10px;
-    }
-
-    .home3 iframe {
-        height: 300px;
-    }
-
-    .home4 h4 {
-        font-size: 12px;
-    }
-
-
 }

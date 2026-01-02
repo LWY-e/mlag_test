@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import axios from 'axios';
-import { useNavigate } from 'react-router-dom'; // 라우팅을 위한 훅
+import { useLocation } from 'react-router-dom'; // 라우팅을 위한 훅
 
 import product_sub from '@assets/product/product_sub.png'
 import black1 from '@assets/product/black1.png';
@@ -50,16 +50,67 @@ const detailImages = Object.keys(detailImageModules)
 
 const Product = () => {
   useImagePreloader([product_sub, black_com, white_com, img1, img2, img4, img5, img6, img7, img8, img9, ...detailImages]);
-  const [activeTab, setActiveTab] = useState('productInfo'); // Default active tab
   const [selectedProductImage, setSelectedProductImage] = useState(white2); // Default to white2
   const [showForm, setShowForm] = useState(false);
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [author, setAuthor] = useState('');
-  const [qna, setQna] = useState<QnaItem[]>([]);
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [qnaList, setQnaList] = useState<QnaItem[]>([]); // 변수명 중복 방지 (qna -> qnaList)
   const [isExpanded, setIsExpanded] = useState(false);
-  const navigate = useNavigate();
+  const [expandedId, setExpandedId] = useState<number | null>(null);
+  const location = useLocation();
+  const [activeTab, setActiveTab] = useState((location.state as any)?.activeTab || 'productInfo');
   const baseUrl = "http://eco-malg.kr";
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const qaContainerRef = useRef<HTMLDivElement>(null);
+
+  // 상세 페이지에서 "목록으로" 클릭 시 전달된 정보를 바탕으로 탭 선택 및 스크롤 이동
+  useEffect(() => {
+    const state = location.state as any;
+    if (state?.activeTab) {
+      setActiveTab(state.activeTab);
+
+      if (state.scrollToQa) {
+        tabsRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+    }
+  }, [location.state]);
+
+  // 질문하기 폼이 열릴 때 해당 위치로 자동 스크롤
+  useEffect(() => {
+    if (showForm) {
+      setTimeout(() => {
+        formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 100);
+    }
+  }, [showForm]);
+
+  // 질문 폼 및 확장된 답변 외부 클릭 시 닫기
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      // 질문 폼 외부 클릭 시
+      if (formRef.current && !formRef.current.contains(event.target as Node)) {
+        setShowForm(false);
+      }
+      // 확장된 Q&A 외부 클릭 시
+      if (qaContainerRef.current && !qaContainerRef.current.contains(event.target as Node)) {
+        setExpandedId(null);
+      }
+    };
+
+    if (showForm || expandedId !== null) {
+      document.addEventListener('mousedown', handleClickOutside);
+    } else {
+      document.removeEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [showForm, expandedId]);
 
   const productSchema = {
     "@context": "https://schema.org",
@@ -74,36 +125,87 @@ const Product = () => {
     }
   };
 
-  useEffect(() => {
-    const fetchNotices = async () => {
-      try {
-        const response = await axios.get('/qna/list');
-        setQna(response.data);
-      } catch (error) {
-        console.error('공지사항 불러오기 실패:', error);
-      }
-    };
 
-    fetchNotices();
+  const fetchQna = async () => {
+    try {
+      const response = await axios.get('/qna/list');
+      if (Array.isArray(response.data)) {
+        setQnaList(response.data);
+      } else {
+        console.error('Q&A 데이터 형식이 올바르지 않습니다:', response.data);
+      }
+    } catch (error) {
+      console.error('Q&A 데이터를 불러오는데 실패했습니다:', error);
+    }
+  };
+
+  useEffect(() => {
+    fetchQna();
   }, []);
 
   const handleClick = (id: number) => {
-    navigate(`/qna/${id}`);
+    setExpandedId(expandedId === id ? null : id);
   };
 
-  const handleSubmit = async (e: { preventDefault: () => void; }) => {
+  const handleItemDelete = async (id: number) => {
+    const enteredPw = window.prompt('비밀번호 4자리를 입력해주세요.');
+    if (enteredPw === null) return;
+
+    if (enteredPw.length !== 4) {
+      alert('비밀번호 4자리를 정확히 입력해주세요.');
+      return;
+    }
+
+    try {
+      await axios.post(`/qna/delete/${id}`, { password: enteredPw });
+      alert('질문이 삭제되었습니다.');
+      setExpandedId(null);
+      fetchQna();
+    } catch (err: any) {
+      console.error('삭제 실패:', err);
+      if (err.response && err.response.status === 401) {
+        alert('비밀번호가 일치하지 않습니다.');
+      } else {
+        alert('질문 삭제에 실패했습니다.');
+      }
+    }
+  };
+
+  const resetForm = () => {
+    setTitle('');
+    setContent('');
+    setAuthor('');
+    setPassword('');
+    setShowPassword(false);
+  };
+
+  useEffect(() => {
+    if (!showForm) {
+      resetForm();
+    }
+  }, [showForm]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!title.trim() || !content.trim() || !author.trim()) {
-      alert('제목과 질문, 작성자를 모두 입력해주세요.');
+    if (!title.trim() || !content.trim() || !author.trim() || !password.trim()) {
+      alert('제목, 작성자, 비밀번호, 내용을 모두 입력해주세요.');
+      return;
+    }
+    if (password.length !== 4) {
+      alert('비밀번호는 4자리로 입력해주세요.');
       return;
     }
     try {
-      await axios.post('/qna/create', { title, author, content });
+      await axios.post('/qna/create', { title, author, content, password });
       alert('질문이 등록되었습니다.');
+      // 등록 후 입력창 초기화 및 목록 갱신
+      setTitle('');
       setContent('');
       setAuthor('');
+      setPassword('');
       setShowForm(false);
+      fetchQna();
     } catch (error) {
       console.error('Error submitting content:', error);
       alert('질문 등록에 실패했습니다.');
@@ -173,70 +275,200 @@ const Product = () => {
             <ImageSlider images={[black1, black2, black3]} />
             <h3>WHITE</h3>
             <ImageSlider images={[white1, white2, white3]} />
-            {/* <div className='product_img'>
-              <img src={img7} alt="Product" />
-              <img src={img2} alt="Product" />
-              <img src={img1} alt="Product" />
-              <img src={img9} alt="Product" />
-              <img src={img8} alt="Product" />
-              <div>
-                <img src={img4} alt="Product" />
-                <img src={img6} alt="Product" />
-                <img src={img5} alt="Product" />
-              </div>
-            </div> */}
           </div>
         );
       case 'qa':
         return (
-          <div className='product_qa_container'>
-            <div className="list-item title">
-              <h5 style={{ width: '70%', fontWeight: '500' }} className="list-title">제목</h5>
-              <h5 style={{ width: '15%', fontWeight: '500' }} className="list-title">작성자</h5>
-              <h5 style={{ width: '15%', fontWeight: '500' }} className="list-title">작성날짜</h5>
+          <div ref={qaContainerRef} className='product_qa_container' style={{ padding: '0 0 40px 0' }}>
+            <div style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'baseline',
+              marginBottom: '20px',
+              borderBottom: '2px solid #333',
+              paddingBottom: '15px'
+            }}>
+              <h3 style={{ margin: 0, fontSize: '20px', fontWeight: '600' }}>Q&A</h3>
+              {!showForm && (
+                <button
+                  className="qna-header-btn"
+                  onClick={() => {
+                    setShowForm(true);
+                    setExpandedId(null);
+                  }}
+                >
+                  질문남기기
+                </button>
+              )}
             </div>
-            {qna.length > 0 ? (
-              qna.map((qna) => (
-                <div key={qna.id} className="list-item" onClick={() => handleClick(qna.id)}>
-                  <h5 style={{ width: '70%' }} className="list-title">{qna.title}</h5>
-                  <h5 style={{ width: '15%' }} className="list-title">{qna.author}</h5>
-                  <h5 style={{ width: '15%' }} className="list-title">{qna.created_at.slice(0, 10)}</h5>
-                </div>
-              ))
-            ) : (
-              <p style={{ textAlign: 'center', padding: '20px' }}>검색 결과가 없습니다.</p>
-            )}
 
-            <button onClick={() => setShowForm(true)}>질문하기</button>
-            {showForm && (
-              <form onSubmit={handleSubmit}>
-                <div style={{ display: 'flex', alignItems: 'center' }}>
-                  <span >제목:</span>
-                  <input
-                    type="text"
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                    required
-                  />
-                  <span >작성자:</span>
-                  <input
-                    type="text"
-                    value={author}
-                    onChange={(e) => setAuthor(e.target.value)}
-                    required
-                  />
+            {showForm ? (
+              <form ref={formRef} onSubmit={handleSubmit} style={{ marginTop: '20px' }}>
+                <div style={{ display: 'flex', marginBottom: '10px' }}>
+                  <div style={{ width: '70%' }}>
+                    <input
+                      type="text"
+                      className="qna-input"
+                      placeholder="제목"
+                      value={title}
+                      onChange={(e) => setTitle(e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div style={{ width: '15%', paddingLeft: '10px' }}>
+                    <input
+                      type="text"
+                      className="qna-input"
+                      placeholder="작성자"
+                      value={author}
+                      onChange={(e) => setAuthor(e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div style={{ width: '15%', paddingLeft: '10px' }}>
+                    <div style={{ position: 'relative', width: '100%' }}>
+                      <input
+                        type={showPassword ? "text" : "password"}
+                        className="qna-input"
+                        placeholder="비밀번호"
+                        value={password}
+                        onChange={(e) => {
+                          const val = e.target.value.replace(/[^0-9]/g, '');
+                          if (val.length <= 4) setPassword(val);
+                        }}
+                        required
+                        maxLength={4}
+                        style={{ paddingRight: '40px' }}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        style={{
+                          position: 'absolute',
+                          right: '12px',
+                          top: '50%',
+                          transform: 'translateY(-50%)',
+                          background: 'none',
+                          border: 'none',
+                          cursor: 'pointer',
+                          padding: '0',
+                          display: 'flex',
+                          alignItems: 'center',
+                          color: '#adb5bd'
+                        }}
+                      >
+                        {showPassword ? (
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                          </svg>
+                        ) : (
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-6.66M14.12 14.12A3 3 0 1 1 9.88 9.88"></path>
+                            <line x1="1" y1="1" x2="23" y2="23"></line>
+                          </svg>
+                        )}
+                      </button>
+                    </div>
+                  </div>
                 </div>
-                <div>
+                <div style={{ marginBottom: '20px' }}>
                   <textarea
+                    className="qna-input"
+                    placeholder="질문 내용을 입력하세요"
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
                     required
-                    style={{ height: '100px' }}
-                  >
-                  </textarea>
+                    style={{ height: '180px', resize: 'none' }}
+                  />
                 </div>
-                <button type="submit" className="submit-btn">등록</button>              </form>
+                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
+                  <button type="button" className="admin-button" onClick={() => {
+                    setShowForm(false);
+                    resetForm();
+                  }}>
+                    취소
+                  </button>
+                  <button type="submit" className="admin-button">
+                    등록하기
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <>
+                {Array.isArray(qnaList) && qnaList.length > 0 ? (
+                  qnaList.map((item) => (
+                    <div key={item.id} style={{ borderBottom: '1px solid #eee' }}>
+                      <div className="list-item" style={{ borderBottom: 'none', paddingLeft: '0' }} onClick={() => handleClick(item.id)}>
+                        <h5 style={{ width: '70%', paddingLeft: '0', display: 'flex', alignItems: 'center', gap: '8px' }} className="list-title">
+                          {item.title}
+                          {item.answer ? (
+                            <span style={{
+                              fontSize: '11px',
+                              color: '#228be6',
+                              backgroundColor: 'rgba(34, 139, 230, 0.1)',
+                              padding: '2px 8px',
+                              borderRadius: '4px',
+                              fontWeight: '500'
+                            }}>답변완료</span>
+                          ) : (
+                            <span style={{
+                              fontSize: '11px',
+                              color: '#999',
+                              backgroundColor: '#f1f1f1',
+                              padding: '2px 8px',
+                              borderRadius: '4px',
+                              fontWeight: '500'
+                            }}>답변대기</span>
+                          )}
+                        </h5>
+                        <h5 style={{ width: '15%' }} className="list-title">{item.author}</h5>
+                        <h5 style={{ width: '15%' }} className="list-title">
+                          {item.created_at ? item.created_at.slice(0, 10) : '-'}
+                        </h5>
+                      </div>
+                      {expandedId === item.id && (
+                        <div style={{ padding: '30px 0', borderTop: '1px solid #eee' }}>
+                          <div style={{ marginBottom: item.answer ? '30px' : '0' }}>
+                            <h4 style={{ color: '#888', marginBottom: '10px', fontSize: '13px' }}>질문 내용</h4>
+                            <div style={{ fontSize: '15px', color: '#444', lineHeight: '1.6', whiteSpace: 'pre-wrap' }}>
+                              {item.content}
+                            </div>
+                          </div>
+
+                          {item.answer && (
+                            <div style={{ borderTop: '1px solid #f1f3f5', paddingTop: '30px' }}>
+                              <h4 style={{ color: '#228be6', marginBottom: '10px', fontSize: '13px' }}>답변 :</h4>
+                              <div style={{ fontSize: '15px', color: '#444', lineHeight: '1.6' }} dangerouslySetInnerHTML={{ __html: item.answer }} />
+                              <div style={{ fontSize: '12px', color: '#999', marginTop: '10px', textAlign: 'right' }}>
+                                {item.answer_at ? item.answer_at.slice(0, 10) : ''}
+                              </div>
+                            </div>
+                          )}
+
+                          <div style={{ marginTop: '20px', textAlign: 'right' }}>
+                            <button
+                              className="admin-button"
+                              style={{ padding: '6px 20px', fontSize: '13px' }}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleItemDelete(item.id);
+                              }}
+                            >
+                              삭제하기
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ))
+                ) : (
+                  <p style={{ textAlign: 'center', padding: '20px' }}>등록된 Q&A가 없습니다.</p>
+                )}
+              </>
             )}
+
+
           </div>
         );
       case 'componentsInfo':
@@ -278,10 +510,10 @@ const Product = () => {
             alt="맑지 리파리움 여과기"
           />
           <div className='product_color'>
-            <div className='white' onClick={() => setSelectedProductImage(white2)}>
+            <div className={`white ${selectedProductImage === white2 ? 'active' : ''}`} onClick={() => setSelectedProductImage(white2)}>
               <div></div>
             </div>
-            <div className='black' onClick={() => setSelectedProductImage(black2)}>
+            <div className={`black ${selectedProductImage === black2 ? 'active' : ''}`} onClick={() => setSelectedProductImage(black2)}>
               <div></div>
             </div>
           </div>
@@ -300,7 +532,7 @@ const Product = () => {
           <h4>수질 관리는 물론 청결한 수조 환경을 유지하는 데 도움을 주는 최신형 여과기입니다.</h4>
         </div>
       </div>
-      <div className='product_bottom'>
+      <div className='product_bottom' ref={tabsRef}>
         <div className='product_tabs'>
           <ul>
             <li className={activeTab === 'productInfo' ? 'active' : ''} onClick={() => setActiveTab('productInfo')}>제품정보</li>

@@ -1,8 +1,9 @@
 .sidebar-container {
   width: 150px;
-  /* Adjust as needed */
   padding: 4rem 0 0 1rem;
   z-index: 100;
+  position: absolute;
+  left: 5%;
 }
 
 .sidebar-menu {

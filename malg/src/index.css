@@ -1,4 +1,67 @@
 @font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Thin.woff2') format('woff2');
+  font-weight: 100;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraLight.woff2') format('woff2');
+  font-weight: 200;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Crimson Text';
   src: url('./assets/font/CrimsonText-Regular.ttf') format('truetype');
   font-weight: 400;
@@ -126,9 +189,8 @@
 
 /* 기본 폰트 설정 */
 body {
-  font-family: 'Noto Sans KR', sans-serif;
-  /* Set Noto Sans KR as primary font */
-  font-weight: 300;
+  font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+  font-weight: 400;
   color: #333;
   line-height: 1.6;
   background-color: white;
@@ -217,19 +279,17 @@ strong {
 section {
   width: 100%;
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
   padding: 2rem 0 0 0;
   margin-top: 70px;
   background-color: white;
+  position: relative;
 }
 
 .container {
   width: 60%;
   max-width: 1400px;
   background-color: white;
-  /* border-radius: 12px; */
-  /* box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); */
+  margin: 0 auto;
   padding: 0.5rem;
 }
 
@@ -245,8 +305,12 @@ section {
 }
 
 .list-item:hover {
-  background-color: #f8f9fa;
-  transform: translateY(5px);
+  background-color: transparent;
+  transform: none;
+}
+
+.list-item:hover .list-title {
+  color: #228be6;
 }
 
 .list-title {
@@ -305,26 +369,42 @@ section {
 }
 
 .admin-button {
-  padding: 0.8rem 1.5rem;
-  background-color: #228be6;
-  color: white;
-  border: none;
-  border-radius: 8px;
+  padding: 10px 30px;
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #444;
+  font-weight: 600;
+  border-radius: 50px;
   cursor: pointer;
   transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .admin-button:hover {
-  background-color: #1c7ed6;
-  transform: translateY(-1px);
+  background-color: rgba(255, 255, 255, 1.0);
+  color: #228be6;
+  border-color: rgba(34, 139, 230, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
 }
 
 .admin-button.delete {
-  background-color: #fa5252;
+  background-color: rgba(250, 82, 82, 0.05);
+  color: #fa5252;
+  border-color: rgba(250, 82, 82, 0.15);
 }
 
 .admin-button.delete:hover {
-  background-color: #e03131;
+  background-color: rgba(255, 255, 255, 1.0);
+  color: #fa5252;
+  border-color: #fa5252;
+  box-shadow: 0 6px 15px rgba(250, 82, 82, 0.15);
 }
 
 /* 상세 페이지 스타일 */
@@ -510,7 +590,7 @@ section {
   }
 
   section {
-    margin-top : 60px;
+    margin-top: 60px;
   }
 
 }
