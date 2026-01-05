@@ -21,14 +21,34 @@ const storage = multer.diskStorage({
     }
 });
 
-const upload = multer({ storage: storage });
+// 업로드 안전 설정: 20MB 파일 크기 제한, 이미지 형식만 허용
+const upload = multer({ 
+    storage: storage,
+    limits: { fileSize: 20 * 1024 * 1024 }, // 20 MB
+    fileFilter: (req, file, cb) => {
+        const allowed = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+        if (!allowed.includes(file.mimetype)) {
+            cb(new Error('허용되지 않는 파일 형식입니다. 이미지 파일만 업로드하세요.'));
+        } else {
+            cb(null, true);
+        }
+    }
+});
 
 // 이미지 업로드 라우트
-router.post('/upload', upload.single('image'), (req, res) => {
-    if (!req.file) {
-        return res.status(400).send('파일이 업로드되지 않았습니다.');
-    }
-    res.json({ filePath: `/notice/${req.file.filename}` });
+router.post('/upload', (req, res) => {
+    upload.single('image')(req, res, (err) => {
+        if (err) {
+            if (err.code === 'LIMIT_FILE_SIZE') {
+                return res.status(413).send('파일이 너무 큽니다. 최대 20MB까지 업로드 가능합니다.');
+            }
+            return res.status(400).send(err.message || '업로드 오류가 발생했습니다.');
+        }
+        if (!req.file) {
+            return res.status(400).send('파일이 업로드되지 않았습니다.');
+        }
+        res.json({ filePath: `/notice/${req.file.filename}` });
+    });
 });
 
 // 공지사항 목록 조회

@@ -5,8 +5,9 @@
   "main": "server/web.js",
   "scripts": {
     "start": "node web.js",
-    "build": "cd malg && tsc -b && vite build",
-    "postinstall": "npm run build"
+    "build": "cd malg && npm ci --legacy-peer-deps && npm run build",
+    "postinstall": "cd malg && npm ci --legacy-peer-deps && npm run build",
+    "scan-assets": "node scripts/find-large-assets.js --top 20"
   },
   "keywords": [],
   "author": "",
