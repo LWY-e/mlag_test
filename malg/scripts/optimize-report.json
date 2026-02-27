@@ -1,0 +1,277 @@
+{
+  "date": "2026-01-06T02:25:58.935Z",
+  "dry": true,
+  "report": [
+    {
+      "src": "src\\assets\\assets\\image\\main_page\\main.png",
+      "origSize": 19594328,
+      "webpSize": 510188
+    },
+    {
+      "src": "src\\assets\\image\\product_img10.png",
+      "origSize": 16478899,
+      "webpSize": 394834
+    },
+    {
+      "src": "src\\assets\\assets\\image\\product_img10.png",
+      "origSize": 16478899,
+      "webpSize": 394834
+    },
+    {
+      "src": "src\\assets\\image\\product_img1.jpg",
+      "origSize": 14357099,
+      "webpSize": 1223708,
+      "optSize": 2607853
+    },
+    {
+      "src": "dist\\assets\\product_img1-Cst0DKKY.jpg",
+      "origSize": 14357099,
+      "webpSize": 1223708,
+      "optSize": 2607853
+    },
+    {
+      "src": "src\\assets\\product\\product_sub.png",
+      "origSize": 12655672,
+      "webpSize": 258474
+    },
+    {
+      "src": "src\\assets\\assets\\product\\product_sub.png",
+      "origSize": 12655672,
+      "webpSize": 258474
+    },
+    {
+      "src": "dist\\assets\\product_sub-dq5vL1sW.png",
+      "origSize": 12655672,
+      "webpSize": 258474
+    },
+    {
+      "src": "src\\assets\\image\\product_img8.png",
+      "origSize": 12448563,
+      "webpSize": 378658
+    },
+    {
+      "src": "src\\assets\\assets\\image\\product_img8.png",
+      "origSize": 12448563,
+      "webpSize": 378658
+    },
+    {
+      "src": "dist\\assets\\product_img8-CGfrVd1O.png",
+      "origSize": 12448563,
+      "webpSize": 378658
+    },
+    {
+      "src": "src\\assets\\image\\product_img9.jpg",
+      "origSize": 11637542,
+      "webpSize": 997002,
+      "optSize": 2054397
+    },
+    {
+      "src": "dist\\assets\\product_img9-BeuM7XFh.jpg",
+      "origSize": 11637542,
+      "webpSize": 997002,
+      "optSize": 2054397
+    },
+    {
+      "src": "src\\assets\\image\\product_img7.jpg",
+      "origSize": 11388839,
+      "webpSize": 1729262,
+      "optSize": 2632924
+    },
+    {
+      "src": "src\\assets\\assets\\image\\product_img7.jpg",
+      "origSize": 11388839,
+      "webpSize": 1729262,
+      "optSize": 2632924
+    },
+    {
+      "src": "dist\\assets\\product_img7-JlF3cAQ3.jpg",
+      "origSize": 11388839,
+      "webpSize": 1729262,
+      "optSize": 2632924
+    },
+    {
+      "src": "src\\assets\\product\\product_12.png",
+      "origSize": 10862566,
+      "webpSize": 710712
+    },
+    {
+      "src": "src\\assets\\assets\\product\\product_12.png",
+      "origSize": 10862566,
+      "webpSize": 710712
+    },
+    {
+      "src": "src\\assets\\image\\product_img3.jpg",
+      "origSize": 10200500,
+      "webpSize": 988006,
+      "optSize": 1966614
+    },
+    {
+      "src": "src\\assets\\product\\product_9.png",
+      "origSize": 9156699,
+      "webpSize": 368398
+    },
+    {
+      "src": "src\\assets\\assets\\product\\product_9.png",
+      "origSize": 9156699,
+      "webpSize": 368398
+    },
+    {
+      "src": "src\\assets\\product\\product_8.png",
+      "origSize": 8801066,
+      "webpSize": 253266
+    },
+    {
+      "src": "src\\assets\\assets\\product\\product_8.png",
+      "origSize": 8801066,
+      "webpSize": 253266
+    },
+    {
+      "src": "src\\assets\\product\\product_4.jpg",
+      "origSize": 7298124,
+      "webpSize": 332272,
+      "optSize": 969144
+    },
+    {
+      "src": "src\\assets\\image\\product_img2.jpg",
+      "origSize": 6957200,
+      "webpSize": 884280,
+      "optSize": 1365599
+    },
+    {
+      "src": "src\\assets\\assets\\image\\product_img2.jpg",
+      "origSize": 6957200,
+      "webpSize": 884280,
+      "optSize": 1365599
+    },
+    {
+      "src": "dist\\assets\\product_img2-gH-eI6ms.jpg",
+      "origSize": 6957200,
+      "webpSize": 884280,
+      "optSize": 1365599
+    },
+    {
+      "src": "src\\assets\\product\\product_1.jpg",
+      "origSize": 6886616,
+      "webpSize": 234786,
+      "optSize": 703677
+    },
+    {
+      "src": "src\\assets\\assets\\product\\product_1.jpg",
+      "origSize": 6886616,
+      "webpSize": 234786,
+      "optSize": 703677
+    },
+    {
+      "src": "src\\assets\\product\\product_3.jpg",
+      "origSize": 6786632,
+      "webpSize": 273052,
+      "optSize": 835090
+    },
+    {
+      "src": "src\\assets\\assets\\product\\product_3.jpg",
+      "origSize": 6786632,
+      "webpSize": 273052,
+      "optSize": 835090
+    },
+    {
+      "src": "src\\assets\\product\\product_6.jpg",
+      "origSize": 6307059,
+      "webpSize": 196416,
+      "optSize": 581800
+    },
+    {
+      "src": "src\\assets\\assets\\product\\product_6.jpg",
+      "origSize": 6307059,
+      "webpSize": 196416,
+      "optSize": 581800
+    },
+    {
+      "src": "src\\assets\\product\\product_11.png",
+      "origSize": 5759668,
+      "webpSize": 297912
+    },
+    {
+      "src": "src\\assets\\assets\\product\\product_11.png",
+      "origSize": 5759668,
+      "webpSize": 297912
+    },
+    {
+      "src": "src\\assets\\product\\black1.png",
+      "origSize": 5264934,
+      "webpSize": 229336
+    },
+    {
+      "src": "src\\assets\\assets\\product\\black1.png",
+      "origSize": 5264934,
+      "webpSize": 229336
+    },
+    {
+      "src": "dist\\assets\\black1-BPlob280.png",
+      "origSize": 5264934,
+      "webpSize": 229336
+    },
+    {
+      "src": "src\\assets\\product\\product_5.jpg",
+      "origSize": 4967962,
+      "webpSize": 134644,
+      "optSize": 423906
+    },
+    {
+      "src": "src\\assets\\assets\\product\\product_5.jpg",
+      "origSize": 4967962,
+      "webpSize": 134644,
+      "optSize": 423906
+    },
+    {
+      "src": "src\\assets\\image\\main1.png",
+      "origSize": 4827714,
+      "webpSize": 853194
+    },
+    {
+      "src": "src\\assets\\assets\\image\\main1.png",
+      "origSize": 4827714,
+      "webpSize": 853194
+    },
+    {
+      "src": "dist\\assets\\main1-BYJYcuS_.png",
+      "origSize": 4827714,
+      "webpSize": 853194
+    },
+    {
+      "src": "src\\assets\\product\\black3.png",
+      "origSize": 4749617,
+      "webpSize": 284274
+    },
+    {
+      "src": "src\\assets\\assets\\product\\black3.png",
+      "origSize": 4749617,
+      "webpSize": 284274
+    },
+    {
+      "src": "dist\\assets\\black3-CA9FG7St.png",
+      "origSize": 4749617,
+      "webpSize": 284274
+    },
+    {
+      "src": "src\\assets\\product\\black2.png",
+      "origSize": 4479145,
+      "webpSize": 124568
+    },
+    {
+      "src": "src\\assets\\assets\\product\\black2.png",
+      "origSize": 4479145,
+      "webpSize": 124568
+    },
+    {
+      "src": "dist\\assets\\black2-CnJa_Td1.png",
+      "origSize": 4479145,
+      "webpSize": 124568
+    },
+    {
+      "src": "src\\assets\\product\\product_2.jpg",
+      "origSize": 4359875,
+      "webpSize": 114424,
+      "optSize": 354537
+    }
+  ]
+}

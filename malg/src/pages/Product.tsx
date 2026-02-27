@@ -2,23 +2,25 @@ import { useEffect, useState, useRef } from 'react';
 import axios from 'axios';
 import { useLocation } from 'react-router-dom'; // 라우팅을 위한 훅
 
-import product_sub from '@assets/product/product_sub.png'
-import black1 from '@assets/product/black1.png';
-import black2 from '@assets/product/black2.png';
-import black3 from '@assets/product/black3.png';
-import white1 from '@assets/product/white1.png';
-import white2 from '@assets/product/white2.png';
-import white3 from '@assets/product/white3.png';
-import black_com from '@assets/product/black_com.png';
-import white_com from '@assets/product/white_com.png';
-import img1 from '@assets/image/product_img1.jpg';
-import img2 from '@assets/image/product_img2.jpg';
-import img4 from '@assets/image/product_img4.jpg';
-import img5 from '@assets/image/product_img5.jpg';
-import img6 from '@assets/image/product_img6.jpg';
-import img7 from '@assets/image/product_img7.jpg';
-import img8 from '@assets/image/product_img8.png';
-import img9 from '@assets/image/product_img9.jpg';
+// 제품 이미지도 public/ 폴더에서 정적 URL로 서빙 (빌드 메모리 절약)
+const product_sub = '/product/product_sub.png';
+const black1 = '/product/black1.png';
+const black2 = '/product/black2.png';
+const black3 = '/product/black3.png';
+const white1 = '/product/white1.png';
+const white2 = '/product/white2.png';
+const white3 = '/product/white3.png';
+const black_com = '/product/black_com.png';
+const white_com = '/product/white_com.png';
+// 대용량 이미지는 public/ 폴더에서 정적 URL로 서빙 (빌드 메모리 절약)
+const img1 = '/image/product_img1.jpg';
+const img2 = '/image/product_img2.jpg';
+const img4 = '/image/product_img4.jpg';
+const img5 = '/image/product_img5.jpg';
+const img6 = '/image/product_img6.jpg';
+const img7 = '/image/product_img7.jpg';
+const img8 = '/image/product_img8.png';
+const img9 = '/image/product_img9.jpg';
 import useImagePreloader from '../hooks/useImagePreloader';
 
 import '@css/product.css';
@@ -37,19 +39,75 @@ interface QnaItem {
 }
 
 
-// 제품 상세 이미지 동적 로드 (assets/image/product_detail/*.{png,gif})
-const detailImageModules = import.meta.glob('../assets/image/product_detail/*.{png,jpg,jpeg,gif}', { eager: true });
-const detailImages = Object.keys(detailImageModules)
-  .sort((a, b) => {
-    const aNum = parseInt(a.split('/').pop()?.split('.')[0] || '0');
-    const bNum = parseInt(b.split('/').pop()?.split('.')[0] || '0');
-    return aNum - bNum;
-  })
-  .map(key => (detailImageModules[key] as any).default);
+// 제품 상세 이미지 - public/product_detail/ 에서 정적 URL로 서빙
+// GIF/MP4/WEBM은 번들링하지 않고 public 폴더에서 직접 제공 (빌드 메모리 절약)
+type DetailItem = { type: 'img' | 'video'; src: string; poster?: string };
+
+const detailImages: DetailItem[] = [
+  { type: 'img',   src: '/product_detail/1.png' },
+  { type: 'img',   src: '/product_detail/2.png' },
+  { type: 'img',   src: '/product_detail/3.png' },
+  { type: 'video', src: '/product_detail/4.mp4',  poster: '/product_detail/4.gif' },
+  { type: 'video', src: '/product_detail/5.gif' },
+  { type: 'video', src: '/product_detail/6.mp4',  poster: '/product_detail/6.gif' },
+  { type: 'img',   src: '/product_detail/7.png' },
+  { type: 'video', src: '/product_detail/8.gif' },
+  { type: 'video', src: '/product_detail/9.mp4',  poster: '/product_detail/9.gif' },
+  { type: 'video', src: '/product_detail/10.gif' },
+  { type: 'img',   src: '/product_detail/11.png' },
+  { type: 'img',   src: '/product_detail/12.png' },
+  { type: 'img',   src: '/product_detail/13.png' },
+  { type: 'img',   src: '/product_detail/14.png' },
+  { type: 'img',   src: '/product_detail/15.png' },
+  { type: 'img',   src: '/product_detail/16.png' },
+  { type: 'video', src: '/product_detail/17.gif' },
+  { type: 'video', src: '/product_detail/18.gif' },
+  { type: 'img',   src: '/product_detail/19.png' },
+  { type: 'img',   src: '/product_detail/20.png' },
+  { type: 'video', src: '/product_detail/21.mp4', poster: '/product_detail/21.gif' },
+  { type: 'img',   src: '/product_detail/22.png' },
+  { type: 'img',   src: '/product_detail/23.png' },
+  { type: 'video', src: '/product_detail/24.gif' },
+  { type: 'img',   src: '/product_detail/25.png' },
+  { type: 'img',   src: '/product_detail/26.png' },
+  { type: 'video', src: '/product_detail/27.gif' },
+  { type: 'video', src: '/product_detail/28.gif' },
+  { type: 'video', src: '/product_detail/29.mp4', poster: '/product_detail/29.gif' },
+  { type: 'img',   src: '/product_detail/30.png' },
+  { type: 'img',   src: '/product_detail/31.png' },
+  { type: 'img',   src: '/product_detail/32.png' },
+  { type: 'img',   src: '/product_detail/33.png' },
+  { type: 'video', src: '/product_detail/34.gif' },
+  { type: 'img',   src: '/product_detail/35.png' },
+  { type: 'img',   src: '/product_detail/36.png' },
+  { type: 'video', src: '/product_detail/37.mp4', poster: '/product_detail/37.gif' },
+  { type: 'img',   src: '/product_detail/38.png' },
+  { type: 'img',   src: '/product_detail/39.png' },
+  { type: 'video', src: '/product_detail/40.mp4', poster: '/product_detail/40.gif' },
+  { type: 'img',   src: '/product_detail/41.png' },
+  { type: 'img',   src: '/product_detail/42.png' },
+  { type: 'img',   src: '/product_detail/43.png' },
+  { type: 'img',   src: '/product_detail/44.png' },
+  { type: 'img',   src: '/product_detail/45.png' },
+  { type: 'img',   src: '/product_detail/46.png' },
+  { type: 'img',   src: '/product_detail/47.png' },
+  { type: 'video', src: '/product_detail/48.gif' },
+  { type: 'img',   src: '/product_detail/49.png' },
+  { type: 'img',   src: '/product_detail/50.png' },
+  { type: 'img',   src: '/product_detail/51.png' },
+  { type: 'img',   src: '/product_detail/52.png' },
+  { type: 'img',   src: '/product_detail/53.png' },
+  { type: 'img',   src: '/product_detail/54.png' },
+  { type: 'img',   src: '/product_detail/55.png' },
+  { type: 'img',   src: '/product_detail/56.png' },
+  { type: 'img',   src: '/product_detail/57.png' },
+  { type: 'img',   src: '/product_detail/58.png' },
+  { type: 'img',   src: '/product_detail/59.png' },
+];
 
 
 const Product = () => {
-  useImagePreloader([product_sub, black_com, white_com, img1, img2, img4, img5, img6, img7, img8, img9, ...detailImages]);
+  useImagePreloader([product_sub, black_com, white_com, img1, img2, img4, img5, img6, img7, img8, img9]);
   const [selectedProductImage, setSelectedProductImage] = useState(white2); // Default to white2
   const [showForm, setShowForm] = useState(false);
   const [title, setTitle] = useState('');
@@ -242,8 +300,25 @@ const Product = () => {
             {/* 제품 상세 이미지 세로 나열 - 펼치기/접기 기능 추가 */}
             <div className={`product_detail_images_wrapper ${isExpanded ? 'expanded' : ''}`}>
               <div className="product_detail_images_vertical">
-                {detailImages.map((src, index) => (
-                  <img key={index} src={src} alt={`Product Detail ${index + 1}`} />
+                {detailImages.map((item, index) => (
+                  item.type === 'video' ? (
+                    item.src.endsWith('.gif') ? (
+                      <img key={index} src={item.src} alt={`Product Detail ${index + 1}`} />
+                    ) : (
+                      <video
+                        key={index}
+                        src={item.src}
+                        poster={item.poster}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        style={{ width: '100%', display: 'block' }}
+                      />
+                    )
+                  ) : (
+                    <img key={index} src={item.src} alt={`Product Detail ${index + 1}`} />
+                  )
                 ))}
               </div>
               {!isExpanded && (

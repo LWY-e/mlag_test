@@ -1,183 +1,153 @@
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Thin.woff2') format('woff2');
-  font-weight: 100;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraLight.woff2') format('woff2');
-  font-weight: 200;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Light.woff2') format('woff2');
-  font-weight: 300;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraBold.woff2') format('woff2');
-  font-weight: 800;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Pretendard';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Black.woff2') format('woff2');
-  font-weight: 900;
-  font-display: swap;
-}
-
+/* 폰트는 public/font/ 에서 정적 URL로 서빙 (빌드 메모리 절약) */
 @font-face {
   font-family: 'Crimson Text';
-  src: url('./assets/font/CrimsonText-Regular.ttf') format('truetype');
+  src: url('/font/CrimsonText-Regular.woff2') format('woff2'),
+       url('/font/CrimsonText-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Crimson Text';
-  src: url('./assets/font/CrimsonText-Italic.ttf') format('truetype');
+  src: url('/font/CrimsonText-Italic.woff2') format('woff2'),
+       url('/font/CrimsonText-Italic.ttf') format('truetype');
   font-weight: 400;
   font-style: italic;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Crimson Text';
-  src: url('./assets/font/CrimsonText-SemiBold.ttf') format('truetype');
+  src: url('/font/CrimsonText-SemiBold.woff2') format('woff2'),
+       url('/font/CrimsonText-SemiBold.ttf') format('truetype');
   font-weight: 600;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Crimson Text';
-  src: url('./assets/font/CrimsonText-SemiBoldItalic.ttf') format('truetype');
+  src: url('/font/CrimsonText-SemiBoldItalic.woff2') format('woff2'),
+       url('/font/CrimsonText-SemiBoldItalic.ttf') format('truetype');
   font-weight: 600;
   font-style: italic;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Crimson Text';
-  src: url('./assets/font/CrimsonText-Bold.ttf') format('truetype');
+  src: url('/font/CrimsonText-Bold.woff2') format('woff2'),
+       url('/font/CrimsonText-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Crimson Text';
-  src: url('./assets/font/CrimsonText-BoldItalic.ttf') format('truetype');
+  src: url('/font/CrimsonText-BoldItalic.woff2') format('woff2'),
+       url('/font/CrimsonText-BoldItalic.ttf') format('truetype');
   font-weight: 700;
   font-style: italic;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Noto Sans KR';
-  src: url('./assets/font/NotoSansKR-Thin.ttf') format('truetype');
+  src: url('/font/NotoSansKR-Thin.woff2') format('woff2'),
+       url('/font/NotoSansKR-Thin.ttf') format('truetype');
   font-weight: 100;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Noto Sans KR';
-  src: url('./assets/font/NotoSansKR-ExtraLight.ttf') format('truetype');
+  src: url('/font/NotoSansKR-ExtraLight.woff2') format('woff2'),
+       url('/font/NotoSansKR-ExtraLight.ttf') format('truetype');
   font-weight: 200;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Noto Sans KR';
-  src: url('./assets/font/NotoSansKR-Light.ttf') format('truetype');
+  src: url('/font/NotoSansKR-Light.woff2') format('woff2'),
+       url('/font/NotoSansKR-Light.ttf') format('truetype');
   font-weight: 300;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Noto Sans KR';
-  src: url('./assets/font/NotoSansKR-Regular.ttf') format('truetype');
+  src: url('/font/NotoSansKR-Regular.woff2') format('woff2'),
+       url('/font/NotoSansKR-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Noto Sans KR';
-  src: url('./assets/font/NotoSansKR-Medium.ttf') format('truetype');
+  src: url('/font/NotoSansKR-Medium.woff2') format('woff2'),
+       url('/font/NotoSansKR-Medium.ttf') format('truetype');
   font-weight: 500;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Noto Sans KR';
-  src: url('./assets/font/NotoSansKR-SemiBold.ttf') format('truetype');
+  src: url('/font/NotoSansKR-SemiBold.woff2') format('woff2'),
+       url('/font/NotoSansKR-SemiBold.ttf') format('truetype');
   font-weight: 600;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Noto Sans KR';
-  src: url('./assets/font/NotoSansKR-Bold.ttf') format('truetype');
+  src: url('/font/NotoSansKR-Bold.woff2') format('woff2'),
+       url('/font/NotoSansKR-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Noto Sans KR';
-  src: url('./assets/font/NotoSansKR-ExtraBold.ttf') format('truetype');
+  src: url('/font/NotoSansKR-ExtraBold.woff2') format('woff2'),
+       url('/font/NotoSansKR-ExtraBold.ttf') format('truetype');
   font-weight: 800;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Noto Sans KR';
-  src: url('./assets/font/NotoSansKR-Black.ttf') format('truetype');
+  src: url('/font/NotoSansKR-Black.woff2') format('woff2'),
+       url('/font/NotoSansKR-Black.ttf') format('truetype');
   font-weight: 900;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'KIMM_bold';
-  src: url('./assets/font/KIMM_bold.ttf') format('truetype');
+  src: url('/font/KIMM_bold.ttf') format('truetype');
   font-weight: 500;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'KIMM_Light';
-  src: url('./assets/font/KIMM_Light.ttf') format('truetype');
+  src: url('/font/KIMM_Light.ttf') format('truetype');
   font-weight: 300;
   font-style: normal;
+  font-display: swap;
 }
 
 /* 기본 리셋 */
@@ -189,8 +159,9 @@
 
 /* 기본 폰트 설정 */
 body {
-  font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
-  font-weight: 400;
+  font-family: 'Noto Sans KR', sans-serif;
+  /* Set Noto Sans KR as primary font */
+  font-weight: 300;
   color: #333;
   line-height: 1.6;
   background-color: white;
@@ -279,17 +250,20 @@ strong {
 section {
   width: 100%;
   min-height: 100vh;
+  display: flex;
+  justify-content: flex-start;
   padding: 2rem 0 0 0;
   margin-top: 70px;
   background-color: white;
-  position: relative;
 }
 
 .container {
   width: 60%;
   max-width: 1400px;
-  background-color: white;
   margin: 0 auto;
+  background-color: white;
+  /* border-radius: 12px; */
+  /* box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); */
   padding: 0.5rem;
 }
 
@@ -305,12 +279,8 @@ section {
 }
 
 .list-item:hover {
-  background-color: transparent;
-  transform: none;
-}
-
-.list-item:hover .list-title {
-  color: #228be6;
+  background-color: #f8f9fa;
+  transform: translateY(5px);
 }
 
 .list-title {
@@ -369,42 +339,26 @@ section {
 }
 
 .admin-button {
-  padding: 10px 30px;
-  background-color: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  color: #444;
-  font-weight: 600;
-  border-radius: 50px;
+  padding: 0.8rem 1.5rem;
+  background-color: #228be6;
+  color: white;
+  border: none;
+  border-radius: 8px;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
 }
 
 .admin-button:hover {
-  background-color: rgba(255, 255, 255, 1.0);
-  color: #228be6;
-  border-color: rgba(34, 139, 230, 0.3);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+  background-color: #1c7ed6;
+  transform: translateY(-1px);
 }
 
 .admin-button.delete {
-  background-color: rgba(250, 82, 82, 0.05);
-  color: #fa5252;
-  border-color: rgba(250, 82, 82, 0.15);
+  background-color: #fa5252;
 }
 
 .admin-button.delete:hover {
-  background-color: rgba(255, 255, 255, 1.0);
-  color: #fa5252;
-  border-color: #fa5252;
-  box-shadow: 0 6px 15px rgba(250, 82, 82, 0.15);
+  background-color: #e03131;
 }
 
 /* 상세 페이지 스타일 */

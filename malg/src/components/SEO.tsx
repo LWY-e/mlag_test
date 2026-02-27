@@ -57,7 +57,7 @@ const SEO = ({ title, description, canonicalUrl, keywords, ogImage, schema }: SE
       <meta name="google-site-verification" content="9SEvoYRM-4VgepwkNvkegaZdvDO6DEEaFjVgHUUog7s" />
 
       {/* NAVER Search Console 인증 */}
-      <meta name="naver-site-verification" content="187bb7ed55b23c960784091bf09293dd71bb407f" />
+      <meta name="naver-site-verification" content="e3bcb5a890ba728c417cc32a05e9094d19fe1973" />
 
       {/* JSON-LD Structured Data */}
       {schema && <script type="application/ld+json">{JSON.stringify(schema)}</script>}

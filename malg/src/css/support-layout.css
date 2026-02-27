@@ -1,0 +1,103 @@
+/* 고객지원 레이아웃 CSS - 간격 및 너비 재조정 */
+.support-wrapper {
+  display: flex;
+  gap: 2rem;
+  width: 100%;
+}
+
+.support-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 전체 컨테이너 */
+.support-container {
+  display: flex;
+  justify-content: center;
+  /* 전체 덩어리를 화면 중앙에 배치 */
+  align-items: flex-start;
+  /* 간격 축소 (5rem -> 2.5rem) */
+  width: 60%;
+  /* Product 페이지와 동일하게 60%로 맞춤 */
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 0.5rem;
+  /* 패딩 축소 */
+}
+
+/* 컨텐츠 영역 (공지사항, FAQ, 문의 등) */
+.support-container .container.faq,
+.support-container .container.notice,
+.support-container .container.support,
+.support-container .container.self,
+.support-container .container.contact {
+  flex: 1;
+  /* 남은 너비 모두 사용 */
+  width: auto;
+  max-width: 1000px;
+  /* 너무 퍼지지 않게 적절한 최대 너비 */
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+}
+
+/* 검색창 공통 스타일 (공지사항, 스스로 관리팁) */
+.support-search-input {
+  width: 100%;
+  height: 150px;
+  padding: 1rem;
+  border-radius: 5px;
+  border: none;
+  font-size: 17px;
+  background-color: #f8f9fa;
+  text-align: center;
+  margin-bottom: 2rem;
+  box-sizing: border-box;
+  /* 패딩 포함 너비 계산 */
+}
+
+/* 사이드바 */
+.sidebar-container {
+  flex: 0 0 240px;
+  /* 너비 살짝 축소 */
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+  margin-top: 2rem;
+}
+
+/* 반응형 처리 */
+@media (max-width: 1024px) {
+  .support-container {
+    width: 95%;
+    /* 태블릿 이하에서는 너비 확장 */
+    padding: 0 1rem;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .support-container {
+    flex-direction: column;
+    align-items: center;
+    /* 모바일에서는 중앙 정렬 */
+  }
+
+  .sidebar-container {
+    width: 100%;
+    max-width: 400px;
+    /* 모바일 사이드바 너무 넓지 않게 */
+    position: static;
+    margin-bottom: 2rem;
+  }
+
+  .support-container .container.faq,
+  .support-container .container.notice,
+  .support-container .container.support,
+  .support-container .container.self,
+  .support-container .container.contact {
+    width: 100%;
+    max-width: 100%;
+  }
+}

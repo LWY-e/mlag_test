@@ -1,10 +1,10 @@
 import '@css/company.css'
 
-import logo1 from '@assets/logo/company_logo1.png'
-import logo2 from '@assets/logo/company_logo2.png'
-import logo3 from '@assets/logo/company_logo3.png'
-import logo4 from '@assets/logo/company_logo4.png'
-import company5 from '@assets/image/company5.png'
+const logo1 = '/logo/company_logo1.png';
+const logo2 = '/logo/company_logo2.png';
+const logo3 = '/logo/company_logo3.png';
+const logo4 = '/logo/company_logo4.png';
+const company5 = '/image/company5.png';
 import useImagePreloader from '../hooks/useImagePreloader';
 import SEO from '../components/SEO';
 

@@ -3,11 +3,11 @@ require('dotenv').config();
 
 // 연결 풀 생성
 const pool = mysql.createPool({
-    host: "nodejs-014.cafe24.com",
-    user: "ecopeace07",
-    password: "ecopeace7",
-    database: "ecopeace07",
-    port: "3306",
+    host: process.env.DB_HOST || "nodejs-014.cafe24.com",
+    user: process.env.DB_USER || "ecopeace07",
+    password: process.env.DB_PASSWORD || "ecopeace7",
+    database: process.env.DB_NAME || "ecopeace07",
+    port: process.env.DB_PORT || "3306",
     connectionLimit: 10,
     waitForConnections: true,
     queueLimit: 0,

@@ -3,6 +3,7 @@ import axios from 'axios';
 import FaqItem from '../components/FaqItem';
 import Sidebar from '../components/Sidebar'; // Import Sidebar
 import '../css/faq.css';
+import '../css/support-layout.css';
 
 const categories = ['제품', '주문/결제', 'A/S', '기타'];
 
@@ -28,25 +29,27 @@ const Faq = () => {
 
   return (
     <section>
-      <Sidebar />
-      <div className="container">
-        <div>
-          <h1 style={{ padding: '3rem 1rem' }}>FAQ</h1>
-          <div className="faq-tabs">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                className={`faq-tab ${cat === selectedCategory ? 'active' : ''}`}
-                onClick={() => setSelectedCategory(cat)}
-              >
-                {cat}
-              </button>
+      <div className="support-container">
+        <Sidebar />
+        <div className="container faq">
+          <div>
+            <h1 className="faq_h1">FAQ</h1>
+            <div className="faq-tabs">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  className={`faq-tab ${cat === selectedCategory ? 'active' : ''}`}
+                  onClick={() => setSelectedCategory(cat)}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+
+            {filteredFaqs.map((item) => (
+              <FaqItem key={item.id} question={item.question} answer={item.answer} />
             ))}
           </div>
-
-          {filteredFaqs.map((item) => (
-            <FaqItem key={item.id} question={item.question} answer={item.answer} />
-          ))}
         </div>
       </div>
     </section>

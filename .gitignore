@@ -1,6 +1,49 @@
 # Dependencies
+node_modules/
 /malg/node_modules
 /server/node_modules
 
-# Font files
+# Environment variables (중요: 민감한 정보 포함)
+.env
+.env.local
+.env.production
+.env.development
+
+# Build outputs
+/malg/dist
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Font files (TTF는 제외, WOFF2만 포함)
 /malg/dist/assets/NotoSansKR-*.ttf
+
+# Large original assets (optimized versions are in dist)
+/malg/public/originals/
+/malg/src/assets/image/product_detail/*.gif
+/malg/src/assets/image/product_detail/*.mp4
+
+# Temporary files
+*.tmp
+*.temp
+.cache/

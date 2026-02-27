@@ -1,0 +1,144 @@
+{
+  "images": [
+    {
+      "src": "src\\assets\\image\\main_page\\main.png",
+      "webp": {
+        "psnr": 45.148097176478714
+      }
+    },
+    {
+      "src": "src\\assets\\image\\product_img10.png",
+      "webp": {
+        "psnr": 44.078727988269634
+      }
+    },
+    {
+      "src": "src\\assets\\image\\product_img1.jpg",
+      "webp": {
+        "psnr": 40.74329911493726
+      },
+      "opt": {
+        "psnr": 42.0525524294717
+      }
+    },
+    {
+      "src": "src\\assets\\product\\product_sub.png",
+      "webp": {
+        "psnr": 39.03535668244257
+      }
+    },
+    {
+      "src": "src\\assets\\image\\product_img8.png",
+      "webp": {
+        "psnr": 42.7391368244749
+      }
+    },
+    {
+      "src": "src\\assets\\image\\product_img9.jpg",
+      "webp": {
+        "psnr": 41.12122849777882
+      },
+      "opt": {
+        "psnr": 42.44953984526536
+      }
+    },
+    {
+      "src": "src\\assets\\image\\product_img7.jpg",
+      "webp": {
+        "psnr": 38.494051496764676
+      },
+      "opt": {
+        "psnr": 39.88381296956918
+      }
+    },
+    {
+      "src": "src\\assets\\product\\product_12.png",
+      "webp": {
+        "psnr": 17.405411631258623
+      }
+    },
+    {
+      "src": "src\\assets\\image\\product_img3.jpg",
+      "webp": {
+        "psnr": 40.50057798906146
+      },
+      "opt": {
+        "psnr": 41.97519112307795
+      }
+    },
+    {
+      "src": "src\\assets\\product\\product_9.png",
+      "webp": {
+        "psnr": 23.81461620675751
+      }
+    },
+    {
+      "src": "src\\assets\\product\\product_8.png",
+      "webp": {
+        "psnr": 26.18999755907904
+      }
+    },
+    {
+      "src": "src\\assets\\product\\product_4.jpg",
+      "webp": {
+        "psnr": 47.980346273024274
+      },
+      "opt": {
+        "psnr": 49.369512703145155
+      }
+    },
+    {
+      "src": "src\\assets\\image\\product_img2.jpg",
+      "webp": {
+        "psnr": 39.54968434396442
+      },
+      "opt": {
+        "psnr": 39.594870402813
+      }
+    }
+  ],
+  "gifs": [
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\29.gif",
+      "conv": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\29.webm",
+      "error": "Command failed: \"C:\\Program Files\\BlueStacks_nxt\\ffmpeg.exe\" -hide_banner -nostats -i \"C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\29.gif\" -i \"C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\29.webm\" -lavfi \"[0:v][1:v]ssim=ssim.log;[0:v][1:v]psnr=psnr.log\" -f null - 2>&1",
+      "note": "Frame extraction failed for fallback"
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\9.gif",
+      "conv": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\9.webm",
+      "error": "Command failed: \"C:\\Program Files\\BlueStacks_nxt\\ffmpeg.exe\" -hide_banner -nostats -i \"C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\9.gif\" -i \"C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\9.webm\" -lavfi \"[0:v][1:v]ssim=ssim.log;[0:v][1:v]psnr=psnr.log\" -f null - 2>&1",
+      "note": "Frame extraction failed for fallback"
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\40.gif",
+      "conv": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\40.webm",
+      "error": "Command failed: \"C:\\Program Files\\BlueStacks_nxt\\ffmpeg.exe\" -hide_banner -nostats -i \"C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\40.gif\" -i \"C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\40.webm\" -lavfi \"[0:v][1:v]ssim=ssim.log;[0:v][1:v]psnr=psnr.log\" -f null - 2>&1",
+      "note": "Frame extraction failed for fallback"
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\6.gif",
+      "conv": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\6.webm",
+      "error": "Command failed: \"C:\\Program Files\\BlueStacks_nxt\\ffmpeg.exe\" -hide_banner -nostats -i \"C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\6.gif\" -i \"C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\6.webm\" -lavfi \"[0:v][1:v]ssim=ssim.log;[0:v][1:v]psnr=psnr.log\" -f null - 2>&1",
+      "note": "Frame extraction failed for fallback"
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\4.gif",
+      "conv": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\4.webm",
+      "error": "Command failed: \"C:\\Program Files\\BlueStacks_nxt\\ffmpeg.exe\" -hide_banner -nostats -i \"C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\4.gif\" -i \"C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\4.webm\" -lavfi \"[0:v][1:v]ssim=ssim.log;[0:v][1:v]psnr=psnr.log\" -f null - 2>&1",
+      "note": "Frame extraction failed for fallback"
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\37.gif",
+      "conv": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\37.webm",
+      "error": "Command failed: \"C:\\Program Files\\BlueStacks_nxt\\ffmpeg.exe\" -hide_banner -nostats -i \"C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\37.gif\" -i \"C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\37.webm\" -lavfi \"[0:v][1:v]ssim=ssim.log;[0:v][1:v]psnr=psnr.log\" -f null - 2>&1",
+      "note": "Frame extraction failed for fallback"
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\21.gif",
+      "conv": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\21.webm",
+      "error": "Command failed: \"C:\\Program Files\\BlueStacks_nxt\\ffmpeg.exe\" -hide_banner -nostats -i \"C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\21.gif\" -i \"C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\image\\product_detail\\21.webm\" -lavfi \"[0:v][1:v]ssim=ssim.log;[0:v][1:v]psnr=psnr.log\" -f null - 2>&1",
+      "note": "Frame extraction failed for fallback"
+    }
+  ]
+}

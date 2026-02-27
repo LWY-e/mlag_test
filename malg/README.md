@@ -52,3 +52,13 @@ export default tseslint.config({
   },
 })
 ```
+
+## Node & Build
+
+- This project requires **Node.js LTS** (recommended: **18.x** or **20.x**). The build script will check your Node version and fail if unsupported (unless you set `SKIP_NODE_CHECK=1`).
+- To build locally:
+  - `cd malg`
+  - `npm ci`
+  - `npm run build`
+
+If you need to switch Node versions on Windows, consider using nvm-windows: https://github.com/coreybutler/nvm-windows

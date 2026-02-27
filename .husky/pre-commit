@@ -1,0 +1,8 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# Run large-file check (fail unless SKIP_LARGE_CHECK=1)
+npm run check-large-files || exit 1
+
+# Optional: lint
+npm run lint || exit 1

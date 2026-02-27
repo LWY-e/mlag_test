@@ -1,0 +1,90 @@
+{
+  "date": "2026-01-05T05:44:38.033Z",
+  "out": [
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\CrimsonText-Bold.ttf",
+      "dest": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\CrimsonText-Bold.woff2",
+      "size": 44288
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\CrimsonText-BoldItalic.ttf",
+      "dest": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\CrimsonText-BoldItalic.woff2",
+      "size": 46544
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\CrimsonText-Italic.ttf",
+      "dest": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\CrimsonText-Italic.woff2",
+      "size": 45748
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\CrimsonText-Regular.ttf",
+      "dest": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\CrimsonText-Regular.woff2",
+      "size": 43888
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\CrimsonText-SemiBold.ttf",
+      "dest": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\CrimsonText-SemiBold.woff2",
+      "size": 45180
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\CrimsonText-SemiBoldItalic.ttf",
+      "dest": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\CrimsonText-SemiBoldItalic.woff2",
+      "size": 45900
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\KIMM_bold.ttf",
+      "dest": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\KIMM_bold.woff2",
+      "size": 216456
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\KIMM_Light.ttf",
+      "dest": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\KIMM_Light.woff2",
+      "size": 191228
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\NotoSansKR-Black.ttf",
+      "dest": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\NotoSansKR-Black.woff2",
+      "size": 2007860
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\NotoSansKR-Bold.ttf",
+      "dest": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\NotoSansKR-Bold.woff2",
+      "size": 2152484
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\NotoSansKR-ExtraBold.ttf",
+      "dest": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\NotoSansKR-ExtraBold.woff2",
+      "size": 2148292
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\NotoSansKR-ExtraLight.ttf",
+      "dest": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\NotoSansKR-ExtraLight.woff2",
+      "size": 1998308
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\NotoSansKR-Light.ttf",
+      "dest": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\NotoSansKR-Light.woff2",
+      "size": 2040880
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\NotoSansKR-Medium.ttf",
+      "dest": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\NotoSansKR-Medium.woff2",
+      "size": 2130420
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\NotoSansKR-Regular.ttf",
+      "dest": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\NotoSansKR-Regular.woff2",
+      "size": 2104988
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\NotoSansKR-SemiBold.ttf",
+      "dest": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\NotoSansKR-SemiBold.woff2",
+      "size": 2135860
+    },
+    {
+      "src": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\NotoSansKR-Thin.ttf",
+      "dest": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\font\\NotoSansKR-Thin.woff2",
+      "size": 1795668
+    }
+  ]
+}

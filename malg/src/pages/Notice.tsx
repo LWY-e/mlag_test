@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom'; // 라우팅을 위한 훅
 import '../css/faq.css';
+import '../css/support-layout.css';
 
 interface NoticeItem {
   id: number;
@@ -53,65 +54,59 @@ const Notice = () => {
 
   return (
     <section>
-      <div className="container notice">
-        <div>
-          <h1 style={{ padding: '3rem 1rem' }}>공지사항</h1>
-          <div style={{ marginBottom: '20px', padding: '0 1rem' }}>
-            <input
-              type="text"
-              placeholder="검색어를 입력해 주세요."
-              value={searchTerm}
-              onChange={(e) => {
-                setSearchTerm(e.target.value);
-                setCurrentPage(1); // 검색 시 첫 페이지로 이동
-              }}
-              style={{
-                width: '100%',
-                height: '150px',
-                padding: '10px',
-                borderRadius: '5px',
-                border: 'none',
-                fontSize: '17px',
-                backgroundColor: '#f8f9fa',
-                textAlign: 'center'
-              }}
-            />
+      <div className="support-container">
+        {/* 사이드바가 필요한 경우 여기에 <Sidebar /> 추가 */}
+        <div className="container notice">
+          <div>
+            <h1 style={{ padding: '3rem 1rem' }}>공지사항</h1>
+            <div style={{ marginBottom: '20px', width: '100%' }}>
+              <input
+                type="text"
+                className="support-search-input"
+                placeholder="검색어를 입력해 주세요."
+                value={searchTerm}
+                onChange={(e) => {
+                  setSearchTerm(e.target.value);
+                  setCurrentPage(1); // 검색 시 첫 페이지로 이동
+                }}
+              />
+            </div>
+
+            {currentNotices.length > 0 ? (
+              currentNotices.map((notice, index) => (
+                <div key={notice.id} className="list-item" onClick={() => handleClick(notice.id)}>
+                  <div style={{ display: 'flex' }}>
+                    <h4 className="list-title" style={{ padding: '0 4rem 0 2rem' }}>{filteredNotices.length - (indexOfFirstNotice + index)}</h4>
+                    <h4 className="list-title">{notice.title}</h4>
+                  </div>
+                  <h4 className="list-title">{notice.created_at.slice(0, 10)}</h4>
+                </div>
+              ))
+            ) : (
+              <p style={{ textAlign: 'center', padding: '20px' }}>검색 결과가 없습니다.</p>
+            )}
+
           </div>
 
-          {currentNotices.length > 0 ? (
-            currentNotices.map((notice, index) => (
-              <div key={notice.id} className="list-item" onClick={() => handleClick(notice.id)}>
-                <div style={{ display: 'flex' }}>
-                  <h4 className="list-title" style={{ padding: '0 4rem 0 2rem' }}>{filteredNotices.length - (indexOfFirstNotice + index)}</h4>
-                  <h4 className="list-title">{notice.title}</h4>
-                </div>
-                <h4 className="list-title">{notice.created_at.slice(0, 10)}</h4>
-              </div>
-            ))
-          ) : (
-            <p style={{ textAlign: 'center', padding: '20px' }}>검색 결과가 없습니다.</p>
-          )}
-
-        </div>
-
-        <div className="pagination" style={{ display: 'flex', justifyContent: 'center', marginTop: '2rem' }}>
-          {pageNumbers.map(number => (
-            <button
-              key={number}
-              onClick={() => paginate(number)}
-              style={{
-                margin: '0 5px',
-                padding: '8px 16px',
-                border: `1px solid ${currentPage === number ? '#228be6' : '#ccc'}`,
-                borderRadius: '4px',
-                backgroundColor: currentPage === number ? '#228be6' : '#fff',
-                color: currentPage === number ? '#fff' : '#333',
-                cursor: 'pointer',
-              }}
-            >
-              {number}
-            </button>
-          ))}
+          <div className="pagination" style={{ display: 'flex', justifyContent: 'center', marginTop: '2rem' }}>
+            {pageNumbers.map(number => (
+              <button
+                key={number}
+                onClick={() => paginate(number)}
+                style={{
+                  margin: '0 5px',
+                  padding: '8px 16px',
+                  border: `1px solid ${currentPage === number ? '#228be6' : '#ccc'}`,
+                  borderRadius: '4px',
+                  backgroundColor: currentPage === number ? '#228be6' : '#fff',
+                  color: currentPage === number ? '#fff' : '#333',
+                  cursor: 'pointer',
+                }}
+              >
+                {number}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </section>

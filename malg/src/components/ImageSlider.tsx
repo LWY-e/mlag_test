@@ -23,7 +23,11 @@ const ImageSlider = ({ images }: ImageSliderProps) => {
       <Slider {...settings}>
         {images.map((img, index) => (
           <div key={index}>
-            <img src={img} alt={`slide-${index}`} className="slider-image"/>
+            {img.endsWith('.mp4') || img.endsWith('.webm') ? (
+              <video className="slider-image" src={img} autoPlay muted loop playsInline />
+            ) : (
+              <img src={img} alt={`slide-${index}`} className="slider-image"/>
+            )}
           </div>
         ))}
       </Slider>

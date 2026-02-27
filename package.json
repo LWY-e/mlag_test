@@ -2,8 +2,9 @@
   "name": "ecopeace-app",
   "version": "1.0.0",
   "description": "EcoPeace web application",
-  "main": "server/web.js",
+  "main": "web.js",
   "scripts": {
+    "prestart": "node -e \"const fs=require('fs');const p=require('path');const dist=p.join(__dirname,'malg/dist/index.html');if(!fs.existsSync(dist)){console.error('ERROR: dist folder not found. Please run: npm run build');process.exit(1);}\"",
     "start": "node web.js",
     "build": "cd malg && npm ci --legacy-peer-deps && npm run build",
     "postinstall": "cd malg && npm ci --legacy-peer-deps && npm run build",

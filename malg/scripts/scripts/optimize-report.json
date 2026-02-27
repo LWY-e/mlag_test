@@ -1,0 +1,146 @@
+{
+  "date": "2026-01-05T05:39:29.812Z",
+  "dry": false,
+  "report": [
+    {
+      "src": "src\\assets\\image\\main_page\\main.png",
+      "webp": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\main.webp",
+      "webpSize": 510188,
+      "optimized": null,
+      "optSize": null
+    },
+    {
+      "src": "dist\\assets\\main-ft8Zaz2w.png",
+      "webp": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\main-ft8Zaz2w.webp",
+      "webpSize": 510188,
+      "optimized": null,
+      "optSize": null
+    },
+    {
+      "src": "src\\assets\\image\\product_img10.png",
+      "webp": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_img10.webp",
+      "webpSize": 394834,
+      "optimized": null,
+      "optSize": null
+    },
+    {
+      "src": "src\\assets\\image\\product_img1.jpg",
+      "webp": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_img1.webp",
+      "webpSize": 1197358,
+      "optimized": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_img1.opt.jpg",
+      "optSize": 2607071
+    },
+    {
+      "src": "dist\\assets\\product_img1-Cst0DKKY.jpg",
+      "webp": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_img1-Cst0DKKY.webp",
+      "webpSize": 1197358,
+      "optimized": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_img1-Cst0DKKY.opt.jpg",
+      "optSize": 2607071
+    },
+    {
+      "src": "src\\assets\\product\\product_sub.png",
+      "webp": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_sub.webp",
+      "webpSize": 258474,
+      "optimized": null,
+      "optSize": null
+    },
+    {
+      "src": "dist\\assets\\product_sub-dq5vL1sW.png",
+      "webp": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_sub-dq5vL1sW.webp",
+      "webpSize": 258474,
+      "optimized": null,
+      "optSize": null
+    },
+    {
+      "src": "src\\assets\\image\\product_img8.png",
+      "webp": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_img8.webp",
+      "webpSize": 378658,
+      "optimized": null,
+      "optSize": null
+    },
+    {
+      "src": "dist\\assets\\product_img8-CGfrVd1O.png",
+      "webp": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_img8-CGfrVd1O.webp",
+      "webpSize": 378658,
+      "optimized": null,
+      "optSize": null
+    },
+    {
+      "src": "src\\assets\\image\\product_img9.jpg",
+      "webp": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_img9.webp",
+      "webpSize": 983436,
+      "optimized": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_img9.opt.jpg",
+      "optSize": 2053085
+    },
+    {
+      "src": "dist\\assets\\product_img9-BeuM7XFh.jpg",
+      "webp": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_img9-BeuM7XFh.webp",
+      "webpSize": 983436,
+      "optimized": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_img9-BeuM7XFh.opt.jpg",
+      "optSize": 2053085
+    },
+    {
+      "src": "src\\assets\\image\\product_img7.jpg",
+      "webp": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_img7.webp",
+      "webpSize": 1697198,
+      "optimized": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_img7.opt.jpg",
+      "optSize": 2632831
+    },
+    {
+      "src": "dist\\assets\\product_img7-JlF3cAQ3.jpg",
+      "webp": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_img7-JlF3cAQ3.webp",
+      "webpSize": 1697198,
+      "optimized": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_img7-JlF3cAQ3.opt.jpg",
+      "optSize": 2632831
+    },
+    {
+      "src": "src\\assets\\product\\product_12.png",
+      "webp": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_12.webp",
+      "webpSize": 710712,
+      "optimized": null,
+      "optSize": null
+    },
+    {
+      "src": "src\\assets\\image\\product_img3.jpg",
+      "webp": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_img3.webp",
+      "webpSize": 878672,
+      "optimized": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_img3.opt.jpg",
+      "optSize": 1966636
+    },
+    {
+      "src": "src\\assets\\product\\product_9.png",
+      "webp": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_9.webp",
+      "webpSize": 368398,
+      "optimized": null,
+      "optSize": null
+    },
+    {
+      "src": "src\\assets\\product\\product_8.png",
+      "webp": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_8.webp",
+      "webpSize": 253266,
+      "optimized": null,
+      "optSize": null
+    },
+    {
+      "src": "src\\assets\\product\\product_4.jpg",
+      "webp": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_4.webp",
+      "webpSize": 316062,
+      "optimized": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_4.opt.jpg",
+      "optSize": 968796
+    },
+    {
+      "src": "src\\assets\\image\\product_img2.jpg",
+      "webp": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_img2.webp",
+      "webpSize": 922722,
+      "optimized": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_img2.opt.jpg",
+      "optSize": 1365660
+    },
+    {
+      "src": "dist\\assets\\product_img2-gH-eI6ms.jpg",
+      "webp": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_img2-gH-eI6ms.webp",
+      "webpSize": 922722,
+      "optimized": "C:\\Users\\ECOPEACE\\Desktop\\web_test\\ecopeace08_malg\\malg\\src\\assets\\optimized\\product_img2-gH-eI6ms.opt.jpg",
+      "optSize": 1365660
+    }
+  ]
+}

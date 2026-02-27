@@ -47,7 +47,7 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.527), rgba(0, 0, 0, 0.5)), url('@assets/image/company2.png');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.527), rgba(0, 0, 0, 0.5)), url('/image/company2.png');
     background-size: cover;
     height: 600px;
 
@@ -141,13 +141,13 @@
 .vision1::before {
     background-size: cover;
     transition: transform 0.5s ease;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.527), rgba(0, 0, 0, 0.5)), url('@assets/image/company1.png');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.527), rgba(0, 0, 0, 0.5)), url('/image/company1.png');
 }
 
 .vision2::before {
     background-size: cover;
     transition: transform 0.5s ease;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.527), rgba(0, 0, 0, 0.5)), url('@assets/image/company3.png');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.527), rgba(0, 0, 0, 0.5)), url('/image/company3.png');
 }
 
 

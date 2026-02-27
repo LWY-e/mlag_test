@@ -1,9 +1,10 @@
-import home1 from '@assets/image/main1.png';
-import mainImg from '@assets/image/main_page/main.png';
-import bottomImg from '@assets/image/main_page/bottom.png';
-import thumnail1 from '@assets/image/main_page/thumnail1.png';
-import thumnail2 from '@assets/image/main_page/thumnail2.jpg';
-import thumnail3 from '@assets/image/main_page/thumnail3.png';
+// 대용량 이미지는 public/ 폴더에서 정적 URL로 서빙 (빌드 메모리 절약)
+const home1 = '/image/main1.png';
+const mainImg = '/image/main_page/main.png';
+const bottomImg = '/image/main_page/bottom.png';
+const thumnail1 = '/image/main_page/thumnail1.png';
+const thumnail2 = '/image/main_page/thumnail2.jpg';
+const thumnail3 = '/image/main_page/thumnail3.png';
 
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -49,7 +50,7 @@ const Home = () => {
                 title="사람과 물고기 모두가 편안한 물생활"
                 description="맑지(MALG)는 관상어와 사람 모두가 편안함을 느낄 수 있는 물생활을 위한 브랜드입니다. 새로운 시선의 리파리움 여과기를 만나보세요."
                 ogImage={home1} canonicalUrl={'http://eco-malg.kr/'} />
-            <section>
+            <section id="home-section" style={{ justifyContent: 'center', alignItems: 'center', flexDirection: 'column', width: '100%', padding: 0 }}>
                 {/* 상단 메인 배너 슬라이더 */}
                 <div ref={ref1} className={`home_top home ${inView1 ? 'fade-in-up' : ''}`} style={{ backgroundImage: `url(${topSlides[topIdx]})` }}>
                     <div className='home_top_content'>

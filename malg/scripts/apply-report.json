@@ -1,0 +1,33 @@
+{
+  "date": "2026-01-05T05:55:37.807Z",
+  "replacements": [
+    {
+      "src": "src/assets/image/product_img1.jpg",
+      "origSize": 14357099,
+      "newSize": 2607071,
+      "optimized": "src\\assets\\optimized\\product_img1.opt.jpg",
+      "distReplaced": "dist\\assets\\product_img1-Cst0DKKY.jpg"
+    },
+    {
+      "src": "src/assets/image/product_img9.jpg",
+      "origSize": 11637542,
+      "newSize": 2053085,
+      "optimized": "src\\assets\\optimized\\product_img9.opt.jpg",
+      "distReplaced": "dist\\assets\\product_img9-BeuM7XFh.jpg"
+    },
+    {
+      "src": "src/assets/image/product_img3.jpg",
+      "origSize": 10200500,
+      "newSize": 1966636,
+      "optimized": "src\\assets\\optimized\\product_img3.opt.jpg",
+      "distReplaced": null
+    },
+    {
+      "src": "src/assets/product/product_4.jpg",
+      "origSize": 7298124,
+      "newSize": 968796,
+      "optimized": "src\\assets\\optimized\\product_4.opt.jpg",
+      "distReplaced": null
+    }
+  ]
+}

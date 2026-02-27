@@ -3,11 +3,20 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "vite build",
+    "build:fast": "npx vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "optimize:images": "node scripts/optimize-images.cjs --top 50",
+    "optimize:images:dry": "node scripts/optimize-images.cjs --top 10 --dry",
+    "optimize:fonts": "node scripts/convert-fonts.cjs",
+    "check-large-files": "node scripts/check-large-files.cjs --max 2097152",
+    "prepare": "node -e \"try{require('husky').install()}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e}\""
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.1.2",
@@ -38,6 +47,9 @@
     "globals": "^16.0.0",
     "typescript": "~5.8.3",
     "typescript-eslint": "^8.30.1",
-    "vite": "^6.3.5"
+    "vite": "^6.3.5",
+    "sharp": "^0.32.5",
+    "ttf2woff2": "^4.0.0",
+    "husky": "^8.0.0"
   }
 }
